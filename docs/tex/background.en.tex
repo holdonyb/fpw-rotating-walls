@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+
+\usepackage{amsmath,amssymb,graphicx,xcolor,fancyhdr,hyperref}
+\providecommand{\mathscr}{\mathcal}
+\usepackage[margin=22mm,headheight=18pt]{geometry}
+\definecolor{deep}{HTML}{142E46}
+\definecolor{sea}{HTML}{00685E}
+\definecolor{redwood}{HTML}{AB4B15}
+\hypersetup{pdfauthor={},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily DOUBLE WALLS  /  $n\ge3$}
+\fancyhead[R]{\color{deep}\small\sffamily BACKGROUND.EN}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=false}
+\newsavebox{\fboxmath}
+\newcommand{\eqfit}[2]{\sbox{\fboxmath}{\(\displaystyle #1\)}
+\[\ifdim\wd\fboxmath>0.9\linewidth
+\resizebox{.9\linewidth}{!}{\usebox{\fboxmath}}\else\usebox{\fboxmath}\fi #2\]}
+\begin{document}
+
+\hypersetup{pdftitle={What one wave can tell us}}
+\par\bigskip\leavevmode\pdfbookmark[0]{What one wave can tell us}{part1}{\sffamily\bfseries\color{deep}\LARGE What one wave can tell us\par}\nopagebreak
+\par\bigskip\leavevmode\pdfbookmark[1]{1. How much data is in one experiment?}{part2}{\sffamily\bfseries\color{sea}\Large 1. How much data is in one experiment?\par}\nopagebreak
+Keep sending a wave from the same direction and measure the scattered wave all around the object. The incident direction \(d\) and the wavenumber \(k\) stay fixed. The receiver direction \(\hat z\) ranges over the whole unit sphere. The complex far field retains both amplitude and phase. Even a continuous array of receivers still uses just one illumination.\par
+In three dimensions the leading part of the scattered wave is\par
+\eqfit{u^s(r\hat z)=\frac{e^{ikr}}{r}\{F(\hat z)+O(1/r)\}.}{}
+When the two scattered fields coincide outside a ball, their functions \(F\) agree pointwise by uniqueness of limits. The construction aims for this stronger form of agreement.\par
+\par\bigskip\leavevmode\pdfbookmark[1]{2. Why the sound-soft condition matters}{part3}{\sffamily\bfseries\color{sea}\Large 2. Why the sound-soft condition matters\par}\nopagebreak
+On a sound-soft surface the incident and scattered waves must add to zero. If a solution contains another closed zero surface, one can fill in the region inside it. Its boundary already satisfies the required condition. For a sound-hard boundary the normal derivative must vanish instead, and the same zero values would have no such implication.\par
+Real and imaginary parts explain the difficulty. In the plane, \(u(x,y)=x+iy\) vanishes at a single point. For \(u(x,y)=x(1+iy)\) the two parts share a whole line of zeros. The double-wall construction must impose many such constraints at once while solving the wave equation.\par
+\par\bigskip\leavevmode\pdfbookmark[1]{3. Which objects are allowed?}{part4}{\sffamily\bfseries\color{sea}\Large 3. Which objects are allowed?\par}\nopagebreak
+Revolve an open disk about an axis outside the disk in three dimensions. The result is the interior of a solid torus. Its central hole opens to the exterior. Finitely many such components can be separated, each with a real analytic boundary. Both obstacles may include the same small components that scatter the incident wave. They have no internal drive and introduce no extra incident directions.\par
+Requiring one component or requiring every component to be a ball up to homeomorphism excludes this construction. The argument also leaves aside multiple frequencies, multiple incident waves and a prescribed small enclosing ball.\par\end{document}

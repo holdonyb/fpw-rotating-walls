@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>单平面波与旋转双壁 · 交互讲解</title>
+<style>
+:root{--navy:#122f44;--sea:#00695e;--rust:#a5451f;--ink:#152f40;--slate:#506676;--muted:#e0e9e8;--mint:#e7f4ef}
+*{box-sizing:border-box}body{margin:0;background:#fbfcfa;color:var(--ink);font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;border-top:6px solid var(--sea)}
+main{max-width:1250px;margin:auto;padding:0 clamp(16px,4vw,52px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0 15px;gap:16px}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(26px,3vw,41px)/1.18 Georgia,"Microsoft YaHei",serif;letter-spacing:-.025em}
+h2{font-size:clamp(20px,1.95vw,27px);line-height:1.35}h3{font-size:16px;color:var(--sea);margin-bottom:6px}
+#intro{font-size:15px;color:var(--slate);max-width:930px}
+button,input{font:inherit;cursor:pointer;accent-color:var(--sea)}button{color:var(--navy);border:1px solid #cbdcd9;background:white;border-radius:6px;font-size:14px;padding:7px 14px}
+button:hover{background:var(--mint)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d48836;outline-offset:3px}
+#lang{white-space:nowrap}input[type=range]{display:block;width:100%;min-height:24px;margin:5px 0}
+nav{display:flex;border-bottom:1px solid var(--muted);margin:20px 0 22px;gap:22px}
+nav button{background:none;position:relative;display:flex;gap:10px;border:none;border-radius:0;align-items:center;padding:10px 4px;border-bottom:3px solid transparent;font-size:15px}
+nav button[aria-pressed=true]{color:var(--sea);font-weight:700;border-color:var(--sea)}
+nav button b{font-size:11px;font-weight:600;color:var(--sea);letter-spacing:.08em}
+.tag{color:var(--sea);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:11px;margin-bottom:6px}
+.chart{display:grid;grid-template-columns:minmax(0,1fr) 320px;border:1px solid #d7e3df;border-radius:12px;background:white;overflow:hidden}
+#screen{padding:24px;min-width:0}#canvas{display:block;width:100%;height:auto;margin:10px 0 4px;aspect-ratio:750 / 356}
+#legend{font-size:14px;color:var(--slate);display:flex;flex-wrap:wrap;gap:6px 22px}
+#legend span{display:flex;gap:8px;align-items:center}
+.dot{display:inline-block;border-radius:50%;height:10px;width:10px}
+aside{border-left:1px solid var(--muted);padding:25px 22px;background:#f4f8f6}
+#controls{margin-bottom:16px}
+label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;gap:6px;font-weight:600;margin:0 0 5px}
+.control{margin-bottom:13px}output{color:var(--sea);font:600 15px/1.4 Consolas,monospace}
+.choice{display:flex;gap:6px}
+.choice button{flex-grow:1;padding-inline:9px;font-size:14px}
+.choice button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+#read{padding:14px 0 0;border-top:1px solid #cddeda}
+#number{font:600 24px/1.3 Georgia,Cambria,serif;color:var(--sea);overflow-wrap:anywhere}
+#metric{font-size:13px;color:var(--slate)}
+#reset{margin-top:14px;border:none;color:var(--sea);background:none;padding:0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:23px 0;font-size:15px;line-height:1.7}
+#formula{font-family:"Cambria Math",Cambria,serif;color:var(--sea);margin:7px 0;font-size:19px;overflow-wrap:anywhere}
+footer{padding:16px 0 32px;border-top:1px solid var(--muted);font-size:13px;color:var(--slate);display:flex;justify-content:space-between;gap:20px}
+a{color:var(--sea);text-underline-offset:3px}
+@media(max-width:850px){.chart{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--muted);padding:18px}#controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-bottom:8px}.control{margin-bottom:5px}#screen{padding:18px}#canvas{max-height:390px}#legend{font-size:13px}nav{gap:12px}nav button{font-size:14px}#reset{margin-top:7px}}
+@media(max-width:560px){#screen{padding:15px}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:13px;margin-bottom:15px}nav button{text-align:left}#controls{grid-template-columns:1fr}.notes{display:block;margin:16px 0}.notes>div+div{margin-top:17px}#legend{gap:4px 13px}#intro{font-size:14px}footer{flex-direction:column;gap:8px}.tag{font-size:10px}header{padding-top:18px}#canvas{aspect-ratio:1.44}#number{font-size:22px}#formula{font-size:17px}#lang{padding:6px 9px}}
+</style>
+</head>
+<body><main>
+<header><div><div class="tag">Rotating walls &nbsp; / &nbsp; Interactive notes</div><h1 id="title">单平面波与旋转双壁</h1></div><button id="lang" type="button">English</button></header>
+<p id="intro"></p><nav id="nav"></nav>
+<section class="chart">
+<div id="screen"><h2 id="heading"></h2><canvas id="canvas" role="img"></canvas><div id="legend"></div></div>
+<aside><div id="controls"></div><div id="read" aria-live="polite"><div id="metric"></div><div id="number"></div></div><button id="reset"></button></aside>
+</section>
+<div class="notes"><div><h3 id="observe"></h3><p id="question"></p><p id="formula"></p></div><div><h3 id="why"></h3><p id="explain"></p></div></div>
+<footer><span id="scope"></span><span id="refs"></span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), TAU=2*Math.PI, PI=Math.PI;
+const palette={teal:'#006e61',navy:'#173c56',rust:'#b1471c',grey:'#536e7b',line:'#dae5e4',mint:'#e5f4ef'};
+const canvas=$('canvas'),c=canvas.getContext('2d');
+let lang=location.hash.includes('en')?1:0,topic=0,W,H,narrow;
+const choose=(a,b)=>lang?b:a, text=(id,a,b)=>$(id).textContent=choose(a,b);
+const topics=[
+  ['旋转一个截面','Revolution'],
+  ['移动边界','Replace a wall'],
+  ['临界带宽','Critical width'],
+  ['降维次序','Dimensional descent']
+];
+const defaults=[{R:5,tilt:33,body:0,n:3},{wall:0,t:12,x:250},{m:24,gap:8},{n:7,u:50}];
+const params=defaults.map(o=>({...o}));
+const tick=x=>Math.abs(x)<1e-9?'0':Number(x.toFixed(4)).toString();
+function wrap(title){
+ const a=document.createElement('div');a.className='control';
+ const label=document.createElement('label');label.textContent=title;a.append(label);
+ $('controls').append(a);return [a,label]
+}
+function slider(k,title,lo,hi,step,format=x=>x){
+ const [box,l]=wrap(title),r=document.createElement('input'),v=document.createElement('output');
+ r.type='range';r.id='input-'+k;r.min=lo;r.max=hi;r.step=step;r.value=params[topic][k];v.id='out-'+k;
+ l.htmlFor=r.id;l.append(v);v.htmlFor=r.id;v.textContent=format(+r.value);
+ r.oninput=()=>{params[topic][k]=+r.value;v.textContent=format(+r.value);render()};
+ box.append(r)
+}
+function toggle(k,title,options){
+ const [box,l]=wrap(title),row=document.createElement('div');row.className='choice';
+ l.id='label-'+k;row.setAttribute('role','group');row.setAttribute('aria-labelledby',l.id);
+ options.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.id=k+'-'+i;
+ b.setAttribute('aria-pressed',i===params[topic][k]);b.onclick=()=>{params[topic][k]=i;
+ for(const [j,a] of [...row.children].entries())a.setAttribute('aria-pressed',i===j);render()};row.append(b)});
+ box.append(row)
+}
+function legend(labels){
+ $('legend').replaceChildren();
+ for(const [color,s] of labels){const a=document.createElement('span'),b=document.createElement('i');b.className='dot';b.style.background=color;a.append(b,s);$('legend').append(a)}
+}
+function label(x,y,t,col=palette.navy,align='center',size=14){
+ c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.font='500 '+size+'px "Segoe UI","Microsoft YaHei",sans-serif';c.fillText(t,x,y)
+}
+function line(points,col=palette.line,w=1,dash=[]){
+ c.save();c.lineWidth=w;c.strokeStyle=col;c.lineJoin='round';c.beginPath();c.setLineDash(dash);
+ points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.restore()
+}
+function dot(x,y,r,color,fill='white',w=2){
+ c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=fill;c.fill();c.strokeStyle=color;c.lineWidth=w;c.stroke()
+}
+function drawCurve(fn,a,b,color,w=2,dash=[]){
+ let p=[];for(let i=0;i<=360;i++)p.push(fn(a+(b-a)*i/360));line(p,color,w,dash)
+}
+function stats(s,x){
+ $('metric').textContent=s;$('number').textContent=x;
+ canvas.setAttribute('aria-label',$('heading').textContent+'. '+s+' '+x)
+}
+function torus(){
+ const {R,tilt,body,n}=params[0], a=tilt*PI/180,S=Math.sin(a),C=Math.cos(a);
+ const b=body?1.25:.72,col=body?palette.rust:palette.teal;
+ const peers=[[1.95,.64,.17],[-1.94,-.67,.17],[.65,1.82,.17],[-.65,-1.82,.17]];
+ const split=narrow?W*.28:W*.285,lc=split*.46,ly=H*.49;
+ const scale=Math.min(split/5.7,H/6.5);
+ const cx=(W+split)*.5,cy=H*.49;
+ const q=Math.min((W-split-14)/(2*(R+2.2)), (H-38)/(2*((R+2.1)*S+2.4*C)));
+ line([[split,12],[split,H-16]],palette.line);
+ line([[lc,ly-2.58*scale],[lc,ly+2.58*scale]],palette.grey,1,[3,4]);
+ dot(lc,ly,b*scale,col,body?'#f9e3d9':'#d8efe9',2);
+ c.setLineDash([4,4]);dot(lc,ly,(body ? .72 : 1.25)*scale,body?palette.teal:palette.rust,'transparent',1.4);c.setLineDash([]);
+ peers.forEach(([x,y,r])=>dot(lc+y*scale,ly-x*scale,r*scale,palette.navy,'#6a8fa5',1.2));
+ label(lc,H-12,choose('子午截面','Meridian'),palette.grey,'center',13);
+ label(cx,H-12,choose('三维旋转示意','Revolution in 3D'),palette.grey,'center',13);
+ const mesh=[];
+ function add(offset,major,tube,rgb,secondary){
+  const nu=104,nv=secondary?12:28;
+  function v(i,j){
+   const u=TAU*i/nu,t=TAU*j/nv,vv=major+tube*Math.cos(t),x=offset+tube*Math.sin(t);
+   return [cx+q*vv*Math.cos(u),cy+q*(S*vv*Math.sin(u)-C*x),C*vv*Math.sin(u)+S*x]
+  }
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+   const u=TAU*(i+.5)/nu,t=TAU*(j+.5)/nv;
+   const normal=[Math.cos(u)*Math.cos(t),S*Math.sin(u)*Math.cos(t)-C*Math.sin(t),C*Math.sin(u)*Math.cos(t)+S*Math.sin(t)];
+   if(normal[2]<-.04)continue;
+   const light=Math.max(0,-.35*normal[0]-.72*normal[1]+.52*normal[2]);
+   const shade=.12+.74*light,fill='rgb('+rgb.map(ch=>Math.round(ch+(251-ch)*shade)).join(',')+')';
+   const p=[v(i,j),v(i+1,j),v(i+1,j+1),v(i,j+1)];
+   mesh.push([p.reduce((s,z)=>s+z[2],0),p,fill,!secondary&&i%4===0,!secondary&&j%4===0])
+  }
+ }
+ add(0,R,b,body?[168,68,30]:[0,106,92],false);
+ for(const [x,y,r] of peers)add(x,R+y,r,[29,62,91],true);
+ line([[cx,8],[cx,H-28]],palette.grey,1,[4,3]);
+ for(const [,p,fill,wire,ring] of mesh.sort((a,b)=>a[0]-b[0])){
+  c.beginPath();for(const [x,y] of p)c.lineTo(x,y);c.closePath();
+  c.fillStyle=c.strokeStyle=fill;c.lineWidth=.8;c.fill();c.stroke();
+  if(wire)line([p[0],p[3]],'#143a4c4d',.7);
+  if(ring)line([p[0],p[1]],'#143a4c4d',.6)
+ }
+ const pot=(n-2)*(n-4)/(4*R*R);
+ stats(choose('截面中心的势 Q(R, 0) · 维数 n = ','Potential at y = 0 · dimension n = ')+n,tick(pot));
+ legend([[col,body?choose('较大中央分量','Larger body'):choose('较小中央分量','Smaller body')],[palette.navy,choose('公共分量','Common components')]])
+}
+function rope(){
+ const {wall,t,x}=params[1],rx=x/100,phase=TAU*t/100,marker=wall?2:1;
+ const x0=19,x1=W-19,y0=H*.48,h=H*.32;
+ const first=u=>-Math.sin(PI*(u-1))*Math.cos(phase),second=u=>Math.sin(PI*(u-2))*Math.cos(phase);
+ const map=u=>x0+(x1-x0)*u/4,amp=u=>y0-h*first(u);
+ c.fillStyle='#f0f3f3';c.fillRect(x0,20,map(marker)-x0,H-60);
+ c.fillStyle='#e4f4ef';c.fillRect(map(2),20,x1-map(2),H-60);
+ for(const u of [0,1,2,3,4]){
+  line([[map(u),25],[map(u),H-40]],palette.grey,.7,[3,5]);label(map(u),H-20,['0','π','2π','3π','4π'][u])
+ }
+ line([[x0,y0],[x1,y0]],palette.grey);
+ drawCurve(u=>[map(u),y0-h*Math.sin(PI*u)],marker,4,palette.grey,1.45,[4,4]);
+ drawCurve(u=>[map(u),amp(u)],1,4,palette.teal,2.5);
+ drawCurve(u=>[map(u),y0-h*second(u)],2,4,palette.rust,2.5,[8,6]);
+ line([[map(marker),y0-h*.68],[map(marker),y0+h*.68]],wall?palette.rust:palette.teal,5);
+ for(const u of [1,2])dot(map(u),y0,5,u===marker?palette.navy:palette.grey);
+ line([[map(rx),23],[map(rx),H-40]],palette.navy,1.2,[3,3]);dot(map(rx),amp(rx),5,palette.navy,palette.navy);
+ label(map(rx),12,choose('探针','Probe'),palette.navy,'center',13);
+ stats(choose('探针处瞬时读数 · 两种边界','Two readings at the probe'),tick(first(rx))+'  =  '+tick(second(rx)));
+ legend([[palette.teal,choose('固定在 π','Fixed at π')],[palette.rust,choose('固定在 2π','Fixed at 2π')],[palette.grey,choose('初始形状','Initial profile')]])
+}
+function axes(x0,x1,y0,y1,ymax,yticks){
+ for(let j=0;j<=yticks;j++){
+  const u=j/yticks,v=y1-u*(y1-y0);
+  line([[x0,v],[x1,v]],palette.line);
+  label(x0-9,v,tick(ymax*u),palette.grey,'right',12)
+ }
+ line([[x0,y0],[x0,y1],[x1,y1]],palette.grey)
+}
+function width(){
+ const {m,gap}=params[2],eps=gap/100,L=1;
+ const x0=44,x1=W-20,y0=29,y1=H-42;
+ const X=t=>x0+t*(x1-x0)/2,Y=a=>y1-a*(y1-y0)/m;
+ const A=t=>m*Math.min(t,2-t),B=t=>(1-eps)*A(t);
+ axes(x0,x1,y0,y1,m,4);
+ label(x0,11,choose('对数权重','Log weight'),palette.grey,'left',13);
+ for(const a of [0,1,2])label(X(a),y1+20,['0','L','2L'][a]);
+ const polygon=[[x0,y1],[X(1),Y(m)],[x1,y1],[X(1),Y((1-eps)*m)]];
+ c.beginPath();polygon.forEach(([x,y])=>c.lineTo(x,y));c.fillStyle='#f7decf';c.fill();
+ drawCurve(t=>[X(t),Y(A(t))],0,2,palette.teal,2.4);
+ drawCurve(t=>[X(t),Y(B(t))],0,2,palette.rust,2.3,[5,5]);
+ line([[X(1),Y(0)],[X(1),Y(m)]],palette.grey,.8,[2,4]);
+ dot(X(1),Y(m),4.5,palette.teal);dot(X(1),Y(B(1)),4,palette.rust);
+ const ratio=Math.exp(m*L*eps);
+ stats(choose('中间圆需要补偿的倍数','Correction at the middle'),ratio>=1e5?ratio.toExponential(3):Number(ratio.toPrecision(5)).toLocaleString('en',{maximumFractionDigits:4}));
+ legend([[palette.teal,choose('完整带宽 · L = 1','Exact width · L = 1')],[palette.rust,choose('缩小后的带宽','Reduced width')]])
+}
+function polynomials(n){
+ const order=[];for(let j=n-4;j>0;j-=2)order.push(j);
+ function descend(seq){
+  let a=[1];
+  for(const j of seq){
+   const b=Array(a.length+1).fill(0);
+   for(let l=0;l<a.length;l++){
+    b[l]+=a[l]*(1+2*l/j);b[l+1]-=a[l]*(2+2*l/j)
+   }
+   a=b
+  }
+  return u=>a.reduceRight((z,d)=>z*u+d,0)
+ }
+ return [descend(order),descend([...order].reverse()),order]
+}
+function descent(){
+ const {n,u}=params[3],px=u/100,[p,q,order]=polynomials(n);
+ const x0=44,x1=W-20,y0=35,y1=H-42;
+ let hi=1,lo=-1;
+ for(let j=0;j<=200;j++){let t=j/200;hi=Math.max(hi,p(t),q(t));lo=Math.min(lo,p(t),q(t))}
+ const span=Math.max(Math.abs(lo),Math.abs(hi)),range=Math.ceil(span*2)/2;
+ const X=t=>x0+t*(x1-x0),Y=y=>y1-(y+range)*(y1-y0)/(2*range);
+ for(const a of [-range,-range/2,0,range/2,range]){
+  line([[x0,Y(a)],[x1,Y(a)]],a===0?palette.grey:palette.line);label(x0-7,Y(a),tick(a),palette.grey,'right',12)
+ }
+ for(const a of [0,.25,.5,.75,1])label(X(a),y1+20,tick(a),palette.grey,'center',13);
+ label(x0,13,order.length?'m = '+order.join(' → '):choose('三维或四维基例','Base dimension'),palette.navy,'left',14);
+ drawCurve(t=>[X(t),Y(p(t))],0,1,palette.teal,2.6);
+ drawCurve(t=>[X(t),Y(q(t))],0,1,palette.rust,2,[5,5]);
+ line([[X(px),y0],[X(px),y1]],palette.grey,1,[4,4]);
+ dot(X(px),Y(p(px)),4,palette.teal);dot(X(px),Y(q(px)),4,palette.rust);
+ stats(choose('正序 · 逆序（试算值）','Correct · reversed (numerical)'),tick(p(px))+'  /  '+tick(q(px)));
+ legend([[palette.teal,choose('逐次降维','Correct order')],[palette.rust,choose('倒放步骤','Reversed order')]])
+}
+function render(){
+ const dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));
+ const rect=canvas.getBoundingClientRect();narrow=rect.width<480;
+ W=Math.max(290,rect.width);H=Math.max(190,rect.height);
+ canvas.width=Math.round(dpr*W);canvas.height=Math.round(dpr*H);c.setTransform(dpr,0,0,dpr,0,0);
+ [torus,rope,width,descent][topic]();
+}
+function change(){
+ document.documentElement.lang=choose('zh-CN','en');
+ text('title','单平面波与旋转双壁','One wave, two nodal walls');
+ document.title=$('title').textContent+choose(' · 交互讲解',' · Interactive notes');
+ text('lang','English','中文');
+ text('intro','允许多个分量时，同一束平面波能让两组不同障碍产生完全一样的复远场。试着换墙、切换维数，再看证明中最敏感的两个估计。','With several components allowed, one plane wave can give two different obstacles exactly the same complex far field. Explore a wall replacement and two estimates behind the proof.');
+ text('reset','恢复本节初值','Reset this section');
+ text('observe','动手试一试','Try it');
+ text('why','和证明有什么关系','Why this matters');
+ text('scope','图形与算例用于讲解，未求解实际散射装置。完整结论见论文和 Lean 证明。','The figures illustrate the proof. They do not compute the actual scattering apparatus.');
+ $('refs').replaceChildren();
+ const a=document.createElement('a');a.href='./paper.'+choose('zh','en')+'.pdf';a.textContent=choose('论文 PDF','Paper PDF');$('refs').append(a,'   ·   ');
+ const b=document.createElement('a');b.href='../catalog/search.html#lang='+choose('zh','en');b.textContent=choose('证明索引','Proof index');$('refs').append(b);
+ $('nav').replaceChildren();
+ topics.forEach((titles,i)=>{const el=document.createElement('button'),k=document.createElement('b');k.textContent='0'+(i+1);el.append(k,titles[lang]);el.id='tab-'+i;el.setAttribute('aria-pressed',topic===i);el.onclick=()=>{topic=i;change()};$('nav').append(el)});
+ $('controls').replaceChildren();
+ if(topic===0){
+  text('heading','一个离轴圆盘怎样变成环形分量？','How does an off-axis disk become a torus?');
+  toggle('body',choose('中央分量','Central component'),[choose('内壁','Inner wall'),choose('外壁','Outer wall')]);
+  slider('R',choose('旋转半径 R','Radius R'),4,12,.25);
+  slider('tilt',choose('观察仰角','Viewing angle'),13,74,1,x=>x+'°');
+  slider('n',choose('势项计算的维数','Dimension for the potential'),3,12,1);
+  text('question','换成外壁，观察周围的四个公共分量和中心孔。把势项的维数调到 4。即使势为零，变换后的入射波仍依赖 R。','Switch walls and watch the four shared components and the central hole. Set the dimension to four. Even when the potential vanishes, the transformed illumination depends on R.');
+  $('formula').textContent='Q(R, 0) = (n − 2)(n − 4) / (4R²)';
+  text('explain','右图始终画三维旋转。左图虚线圆表示另一种中央边界。实际曲线经形状方程求出，公共微盘数也由构造确定。有限个互相分离的环形分量可以有连通的外部。','The rendering always shows three dimensions. The dashed circle is the alternative boundary. The actual curves and the array size are determined by the proof. Finitely many separated solid tori can have a connected exterior.');
+ }else if(topic===1){
+  text('heading','两堵墙外面的波形能完全重合吗？','Can the two exterior waves coincide?');
+  toggle('wall',choose('标出固定边界','Highlight the fixed end'),['π','2π']);
+  slider('t',choose('经过的周期','Fraction of a period'),0,100,1,x=>x+'%');
+  slider('x',choose('探针位置 x','Probe location x'),205,389,1,x=>(x/100).toFixed(2)+'π');
+  text('question','拖动时间，橙色虚线和绿色实线在 2π 以右始终重合。到四分之一周期时整条绳子的瞬时位移为零，换个时刻只有固定节点仍然为零。','Move the time slider. The orange and green traces agree beyond 2π. At one quarter period every point is at zero, but only permanent nodes stay at zero throughout a full cycle.');
+  $('formula').textContent='−sin(x − π) cos t = sin(x − 2π) cos t';
+  text('explain','这是一个一维驻波例子。右侧的同一个场同时满足两种固定边界条件。高维散射里，要求总场的复值在整张新壁上为零，同时散射场必须向外辐射。','In this one-dimensional standing wave, the same exterior field satisfies both choices of fixed end. In scattering the complex total field must vanish on an entire new wall and the scattered field must radiate outwards.');
+ }else if(topic===2){
+  text('heading','少一点带宽会损失多少？','What does a small loss of width cost?');
+  slider('m',choose('角频率 |m|','Frequency |m|'),1,100,1);
+  slider('gap',choose('相对损失 ε','Relative loss ε'),0,30,1,x=>x+'%');
+  text('question','把 ε 调到 5%，依次查看第 20、60 和 100 模。图画的是权重的对数，右边数值给出需要补回的实际倍数。','Set ε to 5% and compare modes 20, 60 and 100. The graph shows log weights. The readout is the actual multiplicative correction.');
+  $('formula').textContent='exp(L|m|) / exp((1 − ε)L|m|) = exp(εL|m|)';
+  text('explain','令 L = 1 示范。中间圆需要的权重是 exp(L|m|)。固定任何正的带宽损失，所需补偿都会随频率无界增长。所以要在原带宽中同时控制函数值和形状导数。','Here L = 1 for illustration. At the middle circle the weight is exp(L|m|). For any fixed positive loss of width, the missing factor grows without bound. Both the value and the shape derivative need control at the exact width.');
+ }else{
+  text('heading','为什么七维能查出递推次序错误？','Why test the recurrence in dimension seven?');
+  slider('n',choose('起始维数 n','Starting dimension n'),3,12,1);
+  slider('u',choose('积分变量 u','Variable u'),0,100,1,x=>(x/100).toFixed(2));
+  text('question','取七维，先用 m = 3，再用 m = 1。u = 1/2 时结果是 −1，倒序则是 −1/3。两种次序在 u = 0 时却都给 1。','Start in dimension seven and use m = 3, then m = 1. At u = 1/2 the result is −1. Reversing the order gives −1/3. At u = 0 both answers are 1.');
+  $('formula').textContent='Tₘ p = (1 − 2u)p + 2u(1 − u)p′/m';
+  text('explain','从常数多项式 1 开始。每降两维更新一次权重，直到三维或四维。图中第二条曲线刻意颠倒步骤。只检查原点的归一化会漏掉这个错误。完整的核恒等式还要控制边界项与两个基例。','Start from the constant polynomial 1. Update the weight for each descent by two dimensions until reaching three or four. The second curve reverses the steps on purpose. Normalization at zero misses the error. The kernel identity also needs boundary terms and both base cases.');
+ }
+ render()
+}
+$('lang').onclick=()=>{lang=1-lang;change()};
+$('reset').onclick=()=>{params[topic]={...defaults[topic]};change()};
+window.addEventListener('resize',render);
+change();
+</script></body></html>

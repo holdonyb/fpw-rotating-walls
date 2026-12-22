@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>旋转双壁 · Lean 4 · Proof index</title>
+<style>
+:root{--ink:#112e44;--sea:#006d62;--sub:#516677;--hair:#d7e2e1;--paper:#fbfcfa;--soft:#eaf5f2;--brick:#9a421c}
+*{box-sizing:border-box}
+body{font:15px/1.58 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);margin:0;border-top:5px solid var(--sea)}
+header,main,footer{max-width:1410px;margin:0 auto;padding-inline:clamp(17px,4vw,52px)}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:24px 18px;gap:12px}
+h1,h2,h3,p{margin:0}
+h1{font:600 clamp(24px,2.4vw,36px)/1.15 Georgia,"Microsoft YaHei",serif;letter-spacing:-.02em}
+h2{font-size:20px;line-height:1.42;margin:6px 0 10px}
+#name{font-family:Consolas,"Courier New",monospace;overflow-wrap:anywhere}
+h3{font-size:14px;letter-spacing:.02em;color:var(--sub);margin:12px 0 7px}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}
+button,input,select{color:inherit;font:inherit}
+button{cursor:pointer;border:1px solid var(--hair);border-radius:6px;background:white;padding:5px 12px}
+button:hover,.hit:hover{background:var(--soft)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d28a4b;outline-offset:2px}
+.tag{display:block;text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--sea);margin-bottom:6px}
+.filters{padding:15px 0;border-block:1px solid var(--hair);display:grid;grid-template-columns:minmax(250px,1fr) minmax(155px,.54fr) auto auto;gap:10px;align-items:center}
+input[type=search],select{background:white;border:1px solid #c6d6d6;border-radius:6px;padding:9px 12px;min-width:0;width:100%;height:44px}
+input[type=checkbox]{accent-color:var(--sea);vertical-align:middle}
+.filters label{white-space:nowrap;padding-inline:4px}
+#stats,footer,.muted,.place,small{font-size:13px;color:var(--sub)}
+.shelf{display:grid;grid-template-columns:minmax(270px,.8fr) minmax(0,1.45fr);gap:clamp(20px,3.4vw,46px);padding-block:20px}
+.results{min-width:0}
+#list{max-height:calc(100vh - 295px);min-height:300px;overflow:auto;overscroll-behavior:contain;margin-top:9px;padding-right:4px}
+#stats{display:flex;justify-content:space-between;gap:9px;align-items:center;min-height:35px}
+.hit{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:none;padding:10px 13px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.hit.active{background:var(--soft);border-left:4px solid var(--sea);padding-left:9px}
+.hit b{font-weight:600;display:block;font-size:15px}
+.hit code,.edge{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+.hit small{display:block;font-size:12px;color:var(--sub)}
+article{min-width:0;background:white;border:1px solid var(--hair);border-radius:10px;padding:clamp(16px,2vw,27px);align-self:start}
+#role{font-size:13px;font-weight:600;color:var(--sea)}
+#links{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px;margin-bottom:15px}
+pre{font:14px/1.62 Consolas,"Cascadia Mono","Microsoft YaHei",monospace;background:#f3f7f7;padding:17px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:36vh;overflow:auto;margin:0 0 12px}
+#switch{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--hair);gap:12px;margin-top:17px}
+#switch button{padding:8px 1px;border:0;background:none;border-bottom:2px solid transparent;border-radius:0;font-size:14px}
+#switch button.active{border-color:var(--sea);color:var(--sea);font-weight:700}
+#edges{max-height:33vh;overflow:auto;padding-top:9px}
+.edge{display:block;width:100%;background:none;text-align:left;color:var(--sea);border:none;padding:5px 9px;word-break:normal}
+.edge:hover{background:var(--soft);text-decoration:underline}
+#more{margin-top:8px;width:100%}
+#dup{color:var(--brick);font-size:13px;line-height:1.55}
+footer{padding-bottom:28px}
+footer p{padding-top:16px;border-top:1px solid var(--hair)}
+@media(max-width:770px){.filters{grid-template-columns:minmax(0,1fr) auto}.filters input[type=search],.filters select{grid-column:1/-1}.shelf{display:block}#list{min-height:0;max-height:29vh}.results{margin-bottom:16px}article{padding:16px}pre{font-size:13px}header{padding-top:17px}#name{font-size:17px}.tag{font-size:10px}#lang{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><div><span class="tag">Rotating walls &nbsp; / &nbsp; Lean 4.31</span><h1 id="title">定理与依赖</h1></div><button type="button" id="lang">English</button></header>
+<main>
+<div class="filters">
+<input type="search" autocomplete="off" id="query" aria-label="检索">
+<select id="scope" aria-label="模块"></select>
+<label><input id="thms" type="checkbox"> <span id="thmLabel"></span></label>
+<button type="button" id="clear"></button>
+</div>
+<div class="shelf">
+<section class="results"><div id="stats"><span role="status" id="count"></span><button id="key" type="button"></button></div>
+<div id="list"></div><button type="button" id="more"></button></section>
+<article id="detail" tabindex="-1">
+<div id="role"></div><h2 id="name"></h2><div id="links"></div>
+<pre id="type" tabindex="0"></pre><div id="dup"></div>
+<div id="switch"><button id="uses" type="button"></button><button id="used" type="button"></button><button id="route" type="button"></button></div>
+<div id="edges"></div>
+</article>
+</div>
+</main>
+<footer><p id="note"></p></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const db=JSON.parse(document.getElementById('data').textContent),rows=db.rows;
+const $=id=>document.getElementById(id),tags=new Map(db.keys.map(([i,zh,en])=>[i,[zh,en]]));
+const params=()=>new URLSearchParams(location.hash.slice(1));
+let lang=params().get('lang')==='en'?1:0,selected=db.keys[0][0],tab='uses',focusOnly=true,limit=60;
+const txt=(zh,en)=>lang?en:zh, node=(tag,content,cls)=>{let n=document.createElement(tag);n.textContent=content;if(cls)n.className=cls;return n};
+const refs=rows.map(()=>new Set());
+for(const r of rows){for(const i of r.uses){for(const same of rows[i].same||[i])refs[same].add(r.id)}}
+const corpus=rows.map(r=>[r.name,r.module,r.type,...(tags.get(r.id)||[])].join(" ").toLowerCase());
+function kind(r){return r.theorem?txt('定理','Theorem'):txt('其他声明','Other declaration')}
+function addLink(box,s,url){
+ const a=node('a',s);a.href=url;a.rel='noreferrer noopener';a.target='_blank';box.append(a);
+}
+function choose(id,scroll=true){
+ selected=id;tab="uses";
+ const address=new URLSearchParams({id:String(id),lang:txt('zh','en')}).toString();
+ if(location.hash!=='#'+address)location.hash=address;
+ detail();high();
+ if(scroll&&matchMedia('(max-width:770px)').matches)$('detail').scrollIntoView({block:"start"});
+}
+function high(){for(const n of $('list').children){if(n.dataset.id)n.classList.toggle('active',Number(n.dataset.id)===selected)}}
+function detail(){
+ const r=rows[selected],path=db.modules[r.module].path;
+ $('role').textContent=(tags.has(selected)?tags.get(selected)[lang]+'  ·  ':'')+kind(r);
+ $('name').textContent=r.name;$('type').textContent=r.type;
+ const links=$('links');links.replaceChildren();
+ links.append(node('span',r.module+(r.line?'  ·  L'+r.line:txt('  ·  未定位到行','  ·  No source line')),'place'));
+ addLink(links,txt('本地源码','Local source'),'../'+path);
+ addLink(links,txt('查看 GitHub','GitHub source'),'https://github.com/holdonyb/fpw-rotating-walls/blob/v1.0.0/'+path+(r.line?'#L'+r.line:''));
+ $('dup').textContent=r.same?txt('同名且类型相同的条目见 ','This name and type also occur in ')+r.same.filter(i=>i!==selected).map(i=>rows[i].module).join(', '):'';
+ const route=Object.hasOwn(db.routes,r.name)?db.routes[r.name]:null;
+ $('uses').textContent=txt('直接依赖','Uses')+'  '+r.uses.length;
+ $('used').textContent=txt('引用它的声明','Used by')+'  '+refs[selected].size;
+ $('route').textContent=txt('从主定理到这里','From main theorem');
+ $('route').hidden=!route;
+ if(tab==='route'&&!route)tab='uses';
+ for(const b of ['uses','used','route']){
+   $(b).classList.toggle('active',tab===b);$(b).setAttribute('aria-pressed',tab===b);
+ }
+ const a=tab==='uses'?r.uses:tab==='used'?[...refs[selected]]:route;
+ const box=$('edges');box.replaceChildren();box.scrollTop=0;
+ if(!a.length){box.append(node('p',txt('项目内没有这一类引用。','No project references of this kind.'),'muted'));return}
+ let count=0;
+ for(const i of a){
+   const q=rows[i],b=node('button',(tab==='route'?String(++count).padStart(2,'0')+'  ':'')+q.name,'edge');
+   b.title=q.module;b.onclick=()=>choose(i);box.append(b);
+ }
+}
+function list(){
+ const query=$('query').value.toLowerCase().trim(),terms=query.split(/\s+/).filter(Boolean),mod=$('scope').value;
+ const picks=focusOnly?db.keys.map(([i])=>rows[i]):rows;
+ const matches=picks.filter(r=>(!mod||r.module===mod)&&(!$('thms').checked||r.theorem)&&terms.every(k=>corpus[r.id].includes(k)));
+ if(query)matches.sort((a,b)=>score(b)-score(a));
+ function score(r){
+   const x=r.name.toLowerCase();
+   return (x===query?1000:x.endsWith('.'+query)?500:x.includes(query)?50:0)+(tags.has(r.id)?12:0)+(r.line>0?5:0);
+ }
+ $('count').textContent=(focusOnly?txt('重点条目','Highlights'):txt('匹配','Results'))+'  '+matches.length.toLocaleString('en')+' / '+rows.length.toLocaleString('en');
+ $('key').textContent=focusOnly?txt('全部声明','Show all'):txt('重点条目','Highlights');
+ const box=$('list');box.replaceChildren();
+ for(const r of matches.slice(0,limit)){
+   const b=node('button','','hit');b.dataset.id=r.id;b.type='button';
+   if(tags.has(r.id))b.append(node('b',tags.get(r.id)[lang]));
+   b.append(node('code',r.name),node('small',r.module+'  ·  '+kind(r)));
+   b.onclick=()=>choose(r.id);box.append(b);
+ }
+ if(!matches.length)box.append(node('p',txt('没有匹配项。可以换一个名字，或清除筛选。','No match. Try another name or clear the filters.'),'muted'));
+ $('more').hidden=matches.length<=limit;
+ $('more').textContent=txt('再显示 60 条','Show 60 more');
+ high();
+}
+function layout(){
+ document.documentElement.lang=txt('zh-CN','en');
+ document.title=txt('旋转双壁 · Lean 证明索引','Rotating walls · Lean proof index');
+ $('lang').textContent=txt('English','中文');
+ $('title').textContent=txt('定理与依赖','Theorems and dependencies');
+ $('query').placeholder=txt('检索名称、类型或主题，例如 临界带宽','Search names, types or topics, e.g. critical width');
+ $('query').setAttribute('aria-label',txt('检索声明','Search declarations'));
+ $('scope').setAttribute('aria-label',txt('按模块筛选','Filter by module'));
+ $('thmLabel').textContent=txt('仅定理','Theorems only');$('clear').textContent=txt('重置','Reset');
+ const m=$('scope'),value=m.value;m.replaceChildren(new Option(txt('全部模块','All modules'),''));
+ for(const [k,r] of Object.entries(db.modules))if(r.all)m.add(new Option(k+' ('+r.all+')',k));
+ m.value=value;
+ $('note').textContent=txt('收录 475 个审计模块中的 11,790 条声明。9,337 条定理类记录包括自动生成项。只显示项目内引用，按常量名合并同名目标。重点条目的路径列出从主定理出发的一条最短引用链。检索可离线运行，查看本地源码需保留仓库目录结构。','11,790 declarations from 475 audited modules. The 9,337 theorem entries include generated declarations. References are local to the project and use constant names. Selected highlights show one shortest path from the main theorem. Search works offline. Local links need the repository file layout.');
+ list();detail();
+}
+function filter(){focusOnly=false;limit=60;$('list').scrollTop=0;list()}
+function reload(){
+ const p=params();const id=p.get('id');
+ if(id!==null&&/^\d+$/.test(id)&&rows[Number(id)])selected=Number(id);
+ if(p.has('lang'))lang=p.get('lang')==='en'?1:0;
+ tab='uses';layout()
+}
+$('query').oninput=filter;$('scope').onchange=filter;$('thms').onchange=filter;
+$('query').onkeydown=e=>{if(e.key==='Enter')$('list').querySelector('button')?.click()};
+$('clear').onclick=()=>{$('query').value='';$('scope').value='';$('thms').checked=false;focusOnly=true;limit=60;choose(db.keys[0][0],false);list();$('list').scrollTop=0};
+$('key').onclick=()=>{focusOnly=!focusOnly;$('query').value='';$('scope').value='';limit=60;list();$('list').scrollTop=0};
+$('more').onclick=()=>{const s=$('list').scrollTop;limit+=60;list();$('list').scrollTop=s};
+$('lang').onclick=()=>{lang=1-lang;layout();choose(selected,false)};
+for(const k of ['uses','used','route'])$(k).onclick=()=>{tab=k;detail()};
+window.addEventListener('hashchange',reload);reload();
+</script></body></html>

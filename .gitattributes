@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+
+*.log linguist-generated=true
+catalog/*.json linguist-generated=true
+catalog/search.html linguist-generated=true
+catalog/modules.md linguist-generated=true
+docs/modules.md linguist-generated=true
+docs/tex/*.tex linguist-generated=true
+lean/evidence/*.json linguist-generated=true

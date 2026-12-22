@@ -1,0 +1,8 @@
+local/
+.venv/
+lean/.lake/
+lean/record/
+PROJECT_STATUS.md
+GOAL.json
+__pycache__/
+docs/*.log

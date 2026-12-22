@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+
+\usepackage{amsmath,amssymb,graphicx,xcolor,fancyhdr,hyperref}
+\providecommand{\mathscr}{\mathcal}
+\usepackage[margin=22mm,headheight=18pt]{geometry}
+\definecolor{deep}{HTML}{142E46}
+\definecolor{sea}{HTML}{00685E}
+\definecolor{redwood}{HTML}{AB4B15}
+\hypersetup{pdfauthor={},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily DOUBLE WALLS  /  $n\ge3$}
+\fancyhead[R]{\color{deep}\small\sffamily LEAN.EN}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=false}
+\newsavebox{\fboxmath}
+\newcommand{\eqfit}[2]{\sbox{\fboxmath}{\(\displaystyle #1\)}
+\[\ifdim\wd\fboxmath>0.9\linewidth
+\resizebox{.9\linewidth}{!}{\usebox{\fboxmath}}\else\usebox{\fboxmath}\fi #2\]}
+\begin{document}
+
+\hypersetup{pdftitle={How to read the higher-dimensional Lean proof}}
+\par\bigskip\leavevmode\pdfbookmark[0]{How to read the higher-dimensional Lean proof}{part1}{\sffamily\bfseries\color{deep}\LARGE How to read the higher-dimensional Lean proof\par}\nopagebreak
+\par\bigskip\leavevmode\pdfbookmark[1]{1. Read the question before the construction}{part2}{\sffamily\bfseries\color{sea}\Large 1. Read the question before the construction\par}\nopagebreak
+The standalone statement imports only Mathlib. Directions belong to the unit sphere in real Euclidean space. First prescribe \(n\ge3\), \(k>0\) and one direction. Then choose two nonempty open sets. Both \(D\subsetneq E\) and \(\overline D\subsetneq\overline E\) are required. This excludes a change of boundary convention.\par
+In \texttt{obstacle}, the union has compact closure and path-connected exterior. Near each boundary point an analytic function with nonzero differential defines the interior by its negative side and the boundary by its zero set. The components have disjoint closures and are homeomorphic to \(B^2\times S^{n-2}\). In dimension three these are solid tori. Several components are allowed.\par
+In \texttt{soundSoft}, the unknown \(s\) is the scattered field and \(u=e^{ikd\cdot x}+s\) is the total field. The equation uses Mathlib’s Laplacian in the exterior. The total field vanishes on the boundary. Radiation holds uniformly on the sphere, with radial derivative \(Ds(re)[e]\). The far field is a continuous complex function on that sphere. The two experiments share a single pair \(s,F\).\par
+\par\bigskip\leavevmode\pdfbookmark[1]{2. Compare two mathematical statements}{part3}{\sffamily\bfseries\color{sea}\Large 2. Compare two mathematical statements\par}\nopagebreak
+The original contract asks for a counterexample at every prescribed incident wave. The name of the main theorem is \texttt{Rotating.all\_dimensions}. The comparison with the standalone statement has several steps.\par
+Match uses separation of finitely many closures to transfer defining functions to the boundary of the union. Openness of the exterior upgrades connectedness to path connectedness. The coordinate sum of second derivatives agrees with the Laplacian. A chain rule on all sufficiently large spheres recovers the radial derivative. The uniform \(C/r\) remainder gives a uniform limit of continuous functions. The resulting theorem \texttt{rejected} refutes uniqueness of the obstacle for each prescribed wave.\par
+Concrete checks take dimension three, \(k=1\) and the first coordinate direction. They also verify unit amplitude, exclude the empty obstacle and prove uniqueness of the far profile of a fixed scattered field. Two distinct obstacles can produce the same scattered field without violating this last fact.\par
+\par\bigskip\leavevmode\pdfbookmark[1]{3. Fix the entire apparatus}{part4}{\sffamily\bfseries\color{sea}\Large 3. Fix the entire apparatus\par}\nopagebreak
+SpectralCut first chooses a common high-frequency cutoff. SmallDevice selects a finite array, final planar shape and nonzero normalization in a sufficiently small neighborhood. The dimension is specified after this selection. The radius of revolution may depend on dimension.\par
+PlanarArray and PlanarMatch retain feedback from the disk array to the main wall. Differentiation must include the change in effective illumination with the shape. The derivative to invert is that of the entire map at the actual planar zero. PlanarSlope supplies the nonzero slope needed to eliminate the last scalar.\par
+\par\bigskip\leavevmode\pdfbookmark[1]{4. From a weak solution to an outgoing field}{part5}{\sffamily\bfseries\color{sea}\Large 4. From a weak solution to an outgoing field\par}\nopagebreak
+The energy argument uses three separated regions for the inner return, the exterior volume source and the auxiliary disk correction. At the planar parameter a full-disk argument cancels the return. SiteSolve solves the fixed perforated-disk problem with analytic dependence on shapes and exterior parameters. Planar uniqueness uses zero flux, decay of circular modes and unique continuation.\par
+The weak solution initially determines a function only almost everywhere. Interior regularity supplies a classical representative on the open set. Mode estimates in boundary collars extend it continuously to the walls. RimRealization and PhysicalScatter identify the cutoff source and the spatial convolution. Near the axis and at infinity the field is given by an actual high-dimensional volume potential. This accounts for both axial regularity and physical radiation.\par
+\par\bigskip\leavevmode\pdfbookmark[1]{5. Exact width and the shape derivative}{part6}{\sffamily\bfseries\color{sea}\Large 5. Exact width and the shape derivative\par}\nopagebreak
+The cylinder has length \(2L\). Mode \(m\) at the middle requires the entire factor \(e^{L|m|}\). A bound with \(e^{(L-\epsilon)|m|}\) would leave a loss in the high-frequency inverse. SpectralHeight treats the two signs of the frequency separately. SpectralPotential realizes \((1+y/R)^{-2}\) by inverting a multiplication operator twice. The coefficient uses order five. The terminal data regain order six.\par
+CurveSmooth and ArenaTrace use small translations to read terminal derivatives of the physical field. In ArenaInputs, \texttt{input\_limit} gives a bound on one fixed ball of shapes,\par
+\eqfit{\sup_{g\in B(g_*,\delta)}
+ \max\{\|F_R(g)-F_\infty(g)\|,\ \|DF_R(g)-DF_\infty(g)\|\}
+ \le C R^{-1/2}.}{}
+The pair \texttt{jet} consists of the value and the Fréchet derivative in the shape variable. The disk count and normalization are fixed. Only a uniform estimate on values of the separated kernel is used. Joint analyticity in the fixed-domain problem controls the shape derivative.\par
+\par\bigskip\leavevmode\pdfbookmark[1]{6. Obtain two exact nodal walls}{part7}{\sffamily\bfseries\color{sea}\Large 6. Obtain two exact nodal walls\par}\nopagebreak
+ArenaFlat identifies the planar limit on a neighborhood of shapes. ArenaPhysical supplies the corresponding finite-radius data and the angular shift identity. ArenaMatch constructs all the inputs required by \texttt{Matched}.\par
+WallLimit solves the projected equation and uses the real-potential flux and nonzero slope to recover the full zero trace. Rotating this solution then preserves the full zero trace. The physical shift identity and local uniqueness of an analytic implicit solution give the inner wall an analytic orbit. The trial shapes need only finite regularity. Finally PhysicalPair gives two obstacles at a finite radius. ScaleWave rotates and rescales them to the prescribed parameters.\par
+The stronger statement fixes \(m>0\) before the dimension and the wave. It uses the same \(P_i\) in both obstacles. Shared reserves one index for the central component, retains every passive index, proves separation of closures and carries this decomposition through revolution. Labelled obtains the two exact walls on this physical branch and changes coordinates on every component together. Positions may vary even though the count is fixed.\par
+\par\bigskip\leavevmode\pdfbookmark[1]{7. Distinguish the checks}{part8}{\sffamily\bfseries\color{sea}\Large 7. Distinguish the checks\par}\nopagebreak
+The acceptance file checks the exact original type. The matching proof checks a different mathematical formulation. The joint audit examines declarations and their axioms in the designated modules. Kernel replay rechecks the proof terms. See the verification record for commands and evidence. These checks use one Lean toolchain. Independent peer review is a separate matter.\par\end{document}

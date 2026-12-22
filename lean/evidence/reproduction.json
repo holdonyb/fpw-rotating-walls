@@ -1,0 +1,79 @@
+{
+  "toolchain": "Lean (version 4.31.0, x86_64-w64-windows-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+  "thirdPartyRevisions": {
+    "mathlib": "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f",
+    "plausible": "63045536fe95024e6c18fc7b48e03f506701c5bc",
+    "LeanSearchClient": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+    "importGraph": "5c7542ed018c78194f1e2b903eaf6a792b74c03d",
+    "proofwidgets": "24b0d9dc081c5423f8eec7e866c441e5184f29d9",
+    "aesop": "e3cb2f741431ce31bf73549fb52316a57368b06f",
+    "Qq": "f46324995fca5f0483b742e4eb4daec7f4ee50d2",
+    "batteries": "fa08db58b30eb033edcdab331bba000827f9f785",
+    "Cli": "92564e5770e4d09f2d86dfbf8ada1e9c715b384c"
+  },
+  "baseInventorySHA256": "ff7bbcba9080ab89c5340fc0fea0a879296852fadad1b32c49ada2a9777a8deb",
+  "additionalInventorySHA256": "89143f9f866c5a048fdca75f5c5af97bb07af3915206cab76b40196859c4eeab",
+  "base": {
+    "modules": 476,
+    "scripts": 5,
+    "ordinaryModuleList": "replay.log",
+    "replayModuleCount": 476,
+    "jointAudit": [
+      472,
+      9323
+    ],
+    "additionalAudit": [
+      3,
+      14
+    ]
+  },
+  "commonComponents": {
+    "modules": 4,
+    "additionalAudit": [
+      3,
+      27
+    ]
+  },
+  "checks": [
+    {
+      "command": "./verify.ps1 -NoBuild",
+      "after": "lake --no-cache --no-ansi --wfail build FPW Rotating Exterior Checked Joint Independent",
+      "trace": true,
+      "fresh": [
+        "AllDimensions",
+        "Review"
+      ],
+      "outcome": "ROTATING_VERIFICATION_PASS"
+    },
+    {
+      "command": "python ../tools/rebuild.py -j 3 --threads 2 --replay all",
+      "input": "Windows working copy",
+      "LFConvertedFiles": 21,
+      "replay": 476,
+      "fresh": [
+        "AllDimensions",
+        "Review"
+      ],
+      "outcome": "PASS"
+    },
+    {
+      "command": "python ../tools/rebuild.py -j 3 --threads 2 --replay fresh",
+      "input": "LF source export",
+      "rawHashesMatched": 485,
+      "fresh": [
+        "AllDimensions",
+        "Review"
+      ],
+      "outcome": "PASS"
+    },
+    {
+      "command": "python ../tools/check_shared.py --compiled PATH",
+      "input": "LF source export",
+      "rawHashesMatched": 489,
+      "fresh": [
+        "CheckShared"
+      ],
+      "outcome": "SHARED_VERIFICATION_PASS"
+    }
+  ]
+}

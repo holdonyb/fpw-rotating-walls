@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont{Microsoft YaHei}}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}}
+\usepackage{amsmath,amssymb,graphicx,xcolor,fancyhdr,hyperref}
+\providecommand{\mathscr}{\mathcal}
+\usepackage[margin=22mm,headheight=18pt]{geometry}
+\definecolor{deep}{HTML}{142E46}
+\definecolor{sea}{HTML}{00685E}
+\definecolor{redwood}{HTML}{AB4B15}
+\hypersetup{pdfauthor={},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily DOUBLE WALLS  /  $n\ge3$}
+\fancyhead[R]{\color{deep}\small\sffamily PROOF REVIEW}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=false}
+\newsavebox{\fboxmath}
+\newcommand{\eqfit}[2]{\sbox{\fboxmath}{\(\displaystyle #1\)}
+\[\ifdim\wd\fboxmath>0.9\linewidth
+\resizebox{.9\linewidth}{!}{\usebox{\fboxmath}}\else\usebox{\fboxmath}\fi #2\]}
+\begin{document}
+
+\hypersetup{pdftitle={从同一套有限装置到高维反例的无条件书面核验}}
+\par\bigskip\leavevmode\pdfbookmark[0]{从同一套有限装置到高维反例的无条件书面核验}{part1}{\sffamily\bfseries\color{deep}\LARGE 从同一套有限装置到高维反例的无条件书面核验\par}\nopagebreak
+书面复核于 2026-12-22 完成。核查对象为高维稿及原始物理命题。二维依据为 fpw-two-walls 的 ecb4057 版中文稿 §§1–3。与 66a568b 版逐行比对，仅第 3 行导航链接变化。\par
+\textbf{结论。} 按通常数学证明标准，我认为下述论证成立。对每个固定整数 \(n\ge3\)、每个 \(k>0\) 和单位向量 \(d\)，存在有限多分量声软障碍 \(D_-\subsetneq D_+\)，闭包也严格包含。两者的外域连通，各自的分量闭包两两正距分离，边界正则实解析，分量微分同胚于 \(B^2\times S^{n-2}\)。同一个散射场在两个外域都适用，入射为 \(e^{ikd\cdot z}\)，各方向复远场精确一致。允许公共分量。本核验没有得出球型分量或单分量的结论。\par
+这里的无条件指不把待构造的外问题族、反馈非退化、临界收敛或双零壁当作假设。使用通常的 Sobolev 迹、紧嵌入、椭圆正则性、Fredholm 择一、唯一延拓、Banach 空间解析隐函数定理及两稿列出的经典 Bessel 恒等式。下文给出这些工具的使用位置。文末另列与 Lean 的界线。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{1. 固定空间及临界恢复}{part2}{\sffamily\bfseries\color{sea}\Large 1. 固定空间及临界恢复\par}\nopagebreak
+先作 \(k=1,d=e_1\)。子午平面用 \(X=(x,y)\)，也视为复平面。写 \(P=-\Delta-1\)，\(p=e^{ix}\)。设 \(a,b\) 是 \(J_1\) 的前两个正零点，\(L=\log(b/a)\)，\(T=2L\)，\(A=ae^T\)，固定整数 \(s\ge6\)。用实 Banach 空间\par
+\eqfit{\mathcal X=\left\{g=\sum g_m e^{m\xi}:g_0\in\mathbb R,\quad
+ \sum\langle m\rangle^{2s}(1+e^{2mT})|g_m|^2<\infty\right\},\qquad
+ \mathcal Y=\ell^2(\langle m\rangle^{2s}e^{2L|m|}).}{}
+此处 \(\xi=\sigma+i\theta\)，\(\langle m\rangle^2=1+m^2\)，\(\Pi\) 删去输出的零模虚部。定义\par
+\eqfit{P_g(\xi)=ae^\xi(1+g(\xi)),\qquad P_{g,\tau}=e^{-i\tau}P_g .}{}
+\(0\le\sigma\le T\) 上的逐模上界 \(\max(1,e^{mT})\) 配合 Cauchy–Schwarz 给出闭柱 \(C^1\) 控制，两个端圈都有 \(H^s\) 控制。在标准圆环 \(a\le|X|\le A\) 取位移 \(P_{g,\tau}-X\)，向两侧沿半径保持端点位移，再乘固定径向截断，支撑在 \(a/2<|X|<2A\)。两条接缝上值相等，故分片导数给出全局弱导数。位移实解析入 \(W^{1,\infty}\)，小球内 Lipschitz 常数小于 \(1/2\)。恒等加位移记为 \(H(g,\tau)\)，对每个目标点用压缩映射解原像，得全平面双 Lipschitz 同胚。\(P_g\) 在开柱全纯，且 \(|1+g+g'|>1/2\)。记 \(\sigma=0,L\) 的内域为 \(H_g,O_g\)，则 \(\overline H_g\subset O_g\Subset B_{2A}\)，且两壁之间有非空开环。\par
+下面的恢复论证对二维和高维共用。设 \(V\) 是柱上的实际 \(H^1\) 解，\par
+\eqfit{-(\partial_\sigma^2+\partial_\theta^2)V=CV,\qquad V(0)=0,\quad V(T)=Z .}{}
+定义 \(d_0(\sigma)=\min(\sigma,T-\sigma)\) 和\par
+\eqfit{\|u\|_{\mathcal B_j}^2=\sum_m\langle m\rangle^{2j}
+ \sup_{0\le\sigma\le T} e^{2|m|d_0(\sigma)}|u_m(\sigma)|^2}{}
+并要求各模连续。\(j>1/2\) 时，加权 Fourier 包络的卷积、\(\ell^2_j\subset\ell^1\) 和 Young 不等式给出乘法有界。对 \(m\ge0\) 用 \(\sigma+d_0\le T\)，对 \(m<0\) 用 \(\sigma-d_0\ge0\)，故 \(P_{g,\tau},P_{g,\tau}'\) 分别实解析入 \(\mathcal B_s,\mathcal B_{s-1}\)，固定移频和共轭有界。\par
+设 \(C\) 在 \(\mathcal B_{s-1}\) 中靠近 \(C_0=a^2e^{2\sigma}\)。只取 \(|m|>K\)，令 \(G_>\) 为 \(-\partial_\sigma^2+m^2\) 的双零端逆。核介于零与 \(e^{-|m||\sigma-\sigma'|}/(2|m|)\) 之间。由于 \(d_0\) 为 1-Lipschitz，加权后积分代价至多 \(T/(2|m|)\)。故 \(G_>:\mathcal B_{s-1}\to\mathcal B_s\) 一致有界，而 \(C_0\) 无角依赖，\(\|G_> C_0\|_{s\to s}\le T\|C_0\|_\infty/(2(K+1))\)。先取 \(K\) 使此界及 \(\|C_0\|_\infty/(K+1)^2\) 均小于 \(1/4\)，再取系数邻域使两种收缩常数均小于 \(1/2\)。外端提升 \(E_>\) 的乘子 \(\sinh(|m|\sigma)/\sinh(|m|T)\le e^{-|m|(T-\sigma)}\)。于是\par
+\eqfit{V=V_{\rm lo}+(I-G_>C)^{-1}(E_> Z+G_>C V_{\rm lo}),\qquad
+ V_{\rm lo}=\sum_{|m|\le K} V_m e^{im\theta}.
+ }{\tag{1}}
+右边是 \((V_{\rm lo},Z,C)\in\mathcal B_s\times H^s\times\mathcal B_{s-1}\) 到 \(\mathcal B_s\) 的解析映射。为验证等号，真实高模逐模满足同一双端方程，差的无权 \(L^2\) 算子范数至多 \(\|C\|_\infty/(K+1)^2<1\)。逐模 \(H^1\) 代表连续，把几乎处处的结论推广到所有纬圈。\(V_{\rm lo}\) 由 \(H^1\) 有界读取，常数可依赖已固定的 \(K\)。在 \(L\) 处得到完整的 \(\mathcal Y\) 范数。\par
+还需一个连续的标量。若 \(C\) 为实且 \(V(0)=0\)，置\par
+\eqfit{\mathfrak l(V,C)=\Re\int_{(0,L)\times\mathbb T}
+ (\nabla V\cdot\nabla \psi-CV\psi),\qquad
+ \psi=(\sigma/L)e^{-i\theta}.
+ }{\tag{2}}
+这是 \(H^1\times L^\infty\) 上的连续函数，等于 \(\Re\int e^{-i\theta}V_\sigma(L,\theta)d\theta\)。若 \(\Pi(e^{-i\theta}V(L)/J_1'(b))=0\)，则 \(V(L)=icJ_1'(b)e^{i\theta}\)，\(c\in\mathbb R\)。以 \(\bar V\) 作双线性 Green 公式中的测试，体积分为实，故 \(cJ_1'(b)\mathfrak l(V,C)=0\)。这只在中间纬圈取法迹，内端的零迹已消去相应边界项。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{2. 作为共同工具的二维外问题}{part3}{\sffamily\bfseries\color{sea}\Large 2. 作为共同工具的二维外问题\par}\nopagebreak
+对有限个闭包正距分离的上述中心域及圆盘，取包住全部障碍的外圆 \(r=r_b\)，外圆与障碍间的域记为 \(\Omega\)。下文只用道路连通的外域，这由第 8 节的平面绕行论证独立给出。用 \(H_j=H_j^{(1)}\) 表示 Hankel 函数，下标为形状时 \(H_g\) 仍指域。外圆出射 DtN 的乘子为 \(\Lambda_m=H_{|m|}'(r_b)/H_{|m|}(r_b)\)。Wronskian 给 \(\Im\Lambda_m=2/(\pi r_b|H_{|m|}(r_b)|^2)>0\)。Nicholson 积分\par
+\eqfit{|H_j(r)|^2=\frac8{\pi^2}\int_0^\infty K_0(2r\sinh u)\cosh(2ju)\,du}{}
+给 \(\Re\Lambda_m<0\)。大阶渐近与递推给 \(|\Lambda_m|\le C(1+|m|)\)。外圆数据 \(f\in H^{1/2}\) 逐模乘 \(H_{|m|}(r)/H_{|m|}(r_b)\) 即为出射扩张。固定外环上商及其导数除以 \(1+|m|\) 都受 \(C(r_b/r)^{|m|}\) 控制，径向平方积分贡献 \(O((1+|m|)^{-1})\)，故扩张收敛于局部 \(H^1\)。对有限和的外域 Green 表示取极限，双迹在 \(H^{1/2},H^{-1/2}\) 中收敛，所得紧边界势满足出射条件。\par
+在内边界零迹的 \(E_0\subset E=H^1(\Omega;\mathbb C)\) 上，\par
+\eqfit{a_0(u,v)=\int_\Omega(\nabla u\cdot\nabla\bar v-u\bar v)
+ -\langle\Lambda u,\bar v\rangle_{\partial B_{r_b}}}{}
+加两倍质量型后实部强制，质量型紧。核元取自身作测试，虚部迫使外圆全部迹模为零。法迹也为零，外圆附近各模由 ODE 唯一性为零，连通域内唯一延拓给出零解。由 Fredholm 择一及固定内迹提升，\par
+\eqfit{A_0:E\longrightarrow E_0^*\times H^{1/2}(\partial_{\rm obs}\Omega),
+ \qquad u\mapsto(a_0(u,\cdot),\operatorname{Tr}_{\rm obs}u)}{}
+有有界逆。这里对偶取反线性测试泛函。这个证明允许任意固定的有限盘数和任意小的正盘半径，无需障碍内部非共振。\par
+参考域到运动域的映射记为 \(F\)，在外圈不动。对 \(P+Q\)，拉回梯度项的系数为 \(J(DF)^{-1}(DF)^{-T}\)，零阶项为 \(J(Q\circ F-1)\)，\(J=\det DF\)。\(F\) 在参考点为恒等，若位移实解析入 \(W^{1,\infty}\) 且 \(Q\circ F\) 解析入 \(L^\infty\) 并在基点为零，则系数由矩阵代数求逆实解析。拉回后仍用固定迹。算子范数中的 Neumann 级数给出邻域有界解析逆。只在固定域上计算积分，因而不需要逆形变族的 Sobolev 可微性。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{3. 二维投影的导数和通量基点}{part4}{\sffamily\bfseries\color{sea}\Large 3. 二维投影的导数和通量基点\par}\nopagebreak
+取 \(\mathcal V=\{v\in L^2(B_{4A}):Pv=0\}\)，\(v_0=J_1(|X|)e^{i\arg X}\)，原点取连续值。只放中心障碍，外圆取 \(2A\)，第 2 节取 \(F=H(g,0)\)，\(Q=0\)，内迹 \(-v\circ P_g\)，记物理出射解为 \(s_g[v]\)。固定稍大于 \(3A\) 的圆上，内估计给出由 \(\|v\|_{\mathcal V}\) 控制的 Cauchy 数据。在 \(B_{3A}\) 用该圆 Green 表示，远离源圆的核有一致 Taylor 半径，有限阶切向导数只增加 Taylor 阶数的多项式因子。故 \(v\) 在柱上及端圈的复合分别实解析入 \(H^1,H^s\)，对 \(v\) 有界线性。得到\par
+\eqfit{V=(v+s_g[v])\circ P_g,\qquad C=|P_g'|^2,\qquad V(0)=0 .}{}
+\(V\) 解析入 \(H^1\)。在内端取正 \(\sigma\) 方向的弱导数 \(q\)，对任意内端测试迹取外端零的有界 \(H^1\) 提升 \(\varphi\)，则\par
+\(\langle q,\varphi(0)\rangle=-\int(\nabla V\cdot\nabla\varphi-CV\varphi)\)。\par
+所以 \(q\) 解析入 \(H^{-1/2}\)。用外域表示并加上 \(v\) 在内域对外部观测点的零 Green 积分，得\par
+\eqfit{s_g[v](X)=-\int G_2(|X-P_g(i\theta)|)q(\theta)d\theta .}{}
+共形比例已与弧长抵消。取 \(X=P_g(T+i\phi)\)，两圈正距分离。基圆的二点 Taylor 系数取至多 \(s\) 次 \(\phi\) 和一次 \(\theta\) 导数仍有几何界，分别用两变量的 Sobolev 乘法，级数在 \(H_\phi^s H_\theta^1\) 收敛。因此 \(Z=V(T)\) 解析入 \(H^s\)。同式在 \(|X|\ge r-1\) 给出\par
+\eqfit{\|s_g\|_{\mathcal V\to C^1}+
+ \|D_gs_g\|_{\mathcal X\to\mathcal L(\mathcal V,C^1)}
+ \le C r^{-1/2}\quad (r\gg1).
+ }{\tag{3}}
+此处 \(C^1\) 范数取在上述远区。源和观测点的固定阶导数保持 Hankel 的衰减阶数。\(q\) 及其形状导数在缩小的基点球内有界。\par
+由 (1)，\(S(g,v)=\Pi(e^{-i\theta}V(L)/J_1'(b))\) 实解析入 \(\Pi\mathcal Y\)。基点 \(s_0[v_0]=0\)，\(\mathfrak l_0=2\pi bJ_1'(b)\ne0\)。线性化时散射解的系数变分乘零，边值变分为 \(-aJ_1'(a)h e^{i\theta}\)，\(h=\Re g(i\theta)\)。中间圈移动再给 \(b l\)，\(l=\Re g(L+i\theta)\)。令 \(c_*=aJ_1'(a)/J_1'(b)\)，\(r_j=H_j(b)/H_j(a)\)。投影前的输出模为 \(b l_m-c_* r_{|m+1|}h_m\)。对 \(m>0\) 置 \(u=\bar g_{-m},v'=e^{2mL}g_m\)，则\par
+\eqfit{2(h_m,e^{mL}l_m)=(u+e^{-2mL}v',u+v').}{}
+变换及逆一致有界。正模和负模共轭一起乘 \(e^{mL}\)，作用于 \((h_m,e^{mL}l_m)\) 的矩阵两行为\par
+\((-c_*e^{mL}r_{m+1},b)\) 和 \((-c_*e^{mL}\bar r_{m-1},b)\)。\par
+逐模非奇异和逆的一致有界须分别检验。由 Nicholson 积分，\(|r_j|^2\) 是 \(K_0(2b\sinh t)/K_0(2a\sinh t)\) 在密度正比于 \(K_0(2a\sinh t)\cosh(2jt)\) 下的期望。\(q_0(x)=xK_1(x)/K_0(x)>x\) 由 \(K_\nu\) 积分式得到，\(q_0'=(q_0^2-x^2)/x>0\)。故该比严格递减。相邻密度之比严格递增，两个独立样本上作差相乘再取期望给出严格负协方差，故 \(|r_{j+1}|<|r_j|\)。同时固定参数的大阶主项 \(H_j(r)\sim-i(j-1)!(2/r)^j/\pi\) 给 \(e^{mL}r_{m\pm1}\to e^{\mp L}\)，两行首项的差一致远离零。零模由 Wronskian 得 \(r_1=c_*/b\in\mathbb R\)，Nicholson 正核给 \(|r_1|<1\)，输出为 \(b(1-r_1^2)g_0\)。故 \(D_1S(0,v_0)\) 是有界实同构。\par
+现在取邻域使 \(D_1S\) 仍可逆，\(|\mathfrak l-\mathfrak l_0|<|\mathfrak l_0|/4\)，且第 1 节的两个收缩界留有严格余量。隐函数定理给出 \(g=\mathcal G(v)\)，\(S(\mathcal G(v),v)=0\)。在选定闭形状小球内，缩小背景球半径 \(\delta\) 使 \(\mathcal G\) 映入半径一半的球，导数范数有共同上界 \(C_*\)。这些选取全部先于微盘数的选取。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{4. 微盘误差及完整反馈}{part5}{\sffamily\bfseries\color{sea}\Large 4. 微盘误差及完整反馈\par}\nopagebreak
+复核二维稿的阵列估计，特别检查是否要对趋于无穷的盘数作统一穿孔域估计。令 \(R_0=N/5\)，\(\theta_j=2\pi j/N\)，\(e_j=(\cos\theta_j,\sin\theta_j)\)，\(Y_j=R_0 e_j\)，\par
+\eqfit{h_j=2+\cos(\theta_j-R_0\cos\theta_j),\quad
+ \varepsilon_j=\exp[-\pi N/(2M\sqrt{R_0}h_j)],\quad
+ B_N=\bigsqcup_{0\le j<N} B_{\varepsilon_j}(Y_j).}{}
+固定 \(M>1\) 时 \(\varepsilon=\max\varepsilon_j\le e^{-c\sqrt N/M}\)，中心最小距离趋于 \(2\pi/5\)。取 \(N\) 足够大使各盘闭包互离、远离 \(B_{5A}\) 且半径小于 \(1/4\)。对给定盘附近数据 \(f\)，\(D_f\) 是半径 \(1/4\) 各邻域的最大 \(C^1\) 范数。记 \(W_N[f]\) 为给出盘壁值 \(-f\) 的出射修正，\(K_N f\) 为其在 \(B_{4A}\) 的限制。\par
+\textbf{盘间项。} 用 \(H_0\) 核和角均值 \(dt/(2\pi)\) 作每盘单层，密度记为 \(\mu_j(\theta)\)，取单层 \(\sum_j\int H_0(|X-Y_j-\varepsilon_j e(\theta)|)\mu_j(\theta)d\theta/(2\pi)\)，\(e(\theta)=(\cos\theta,\sin\theta)\)。盘指标用归一化 \(\ell^2_N\)。边界算子从角 \(L^2\) 到角 \(H^1\)，分为自作用 \(\mathsf D\)、异盘中心矩阵 \(\mathbf A\) 乘角均值投影和余项。异盘间距下界及远处导数界给余项范数 \(O(N\varepsilon)\)。循环矩阵 \(\mathbf A\) 的范数由 \(H_0(d_l)\) 的未归一离散 Fourier 和控制，\(d_l=2R_0\sin(\pi l/N)\)，对角取零。前半圈 \(d_l\asymp l\)，后半圈反向同理。Hankel 渐近余项 \(O(d_l^{-3/2})\) 可和。至 \(N^{2/3}\) 的主项绝对和为 \(O(N^{1/3})\)。后续倍增段 \(P_0\le l<2P_0\) 上，相位 \(d_l-2\pi ml/N\) 的前差单调，摆幅有界，相邻差模 \(\asymp P_0/N^2\)。距 \(2\pi\mathbb Z\) 不超过 \(\sqrt{P_0}/N\) 的前差有 \(O(N/\sqrt{P_0})\) 个。其余有界个区间上，\(1/(e^{i\Delta}-1)\) 的模及总变差同为 \(O(N/\sqrt{P_0})\)，因为实部恒定、虚部单调。对指数差分求和得每个子段相同的未加权界，再对单调的 \(d_l^{-1/2}\) 分部求和得 \(O(N/P_0)\)。倍增求和给 \(\|\mathbf A\|=O(N^{1/3})\)。\par
+\textbf{全角模。} 每盘自作用核扣去常数及 \((2i/\pi)\log|1-e^{it}|\) 后，\(H^1\) 余项为 \(O(\varepsilon_j^2(1+|\log\varepsilon_j|))\)，由小参数展开及 \(t\log|t|\) 局部平方可积得到。常模乘子 \(-i N/(M\sqrt{R_0}h_j)+O(1)\)，非常模主乘子 \(-i/(\pi |m|)\)。所以自作用逆在两部分分别为 \(O_M(N^{-1/2}),O(1)\)，预条件后的非对角范数为 \(O_M(N^{-1/6})+O(N\varepsilon)\)。右端与中心值的 \(H^1\) 差为 \(O(\varepsilon D_f)\)。Neumann 求逆给密度范数 \(O_M(N^{-1/2}D_f)\)，与预条件首项之差为 \(O_M(N^{-2/3}D_f)\)。再投影到非常模，中心矩阵消失，故非常模范数至多 \(C_M\sqrt N\,\varepsilon D_f\)，常模为\par
+\eqfit{-iM\sqrt{R_0}(h_j f(Y_j))_j/N+O_{\ell^2_N,M}(N^{-2/3}D_f).}{}
+单层连续取迹，圆周对数项的非零模是 \(O(1/|m|)\) 乘半径比的 \(|m|\) 次方，给出 \(H^1\) 径向迹极限。所求修正确实解全部盘壁方程。\par
+\textbf{聚焦。} 中心固定球内密度到场的范数为 \(O_A(N/\sqrt{R_0})\)，故 \(\|K_N f\|_{\mathcal V}\le C_M D_f\)，常模误差放大后只有 \(O_M(N^{-1/6}D_f)\)。对 \(p\) 用远场首项，\(\gamma=\sqrt{2/\pi}e^{-i\pi/4}\)，得到\par
+\eqfit{K_Np=-iM\gamma e^{iR_0}\frac1N\sum_j
+ h_j e^{iR_0\cos\theta_j}e^{-ie_j\cdot X}+O_{M,A}(N^{-1/6}).}{}
+以中心代替圆周的核误差为 \(O_A(\varepsilon/\sqrt{R_0})\)。展开权重得到 \(2e^{iR_0\cos\theta}+\frac12 e^{i\theta}+\frac12 e^{-i\theta}e^{2iR_0\cos\theta}\)。积分路径移至虚部 \(\pm1\) 后，离散均值只保留 \(N\) 的倍数模，非零倍数和为 \(O_A(e^{-N+2R_0\sinh1}/(1-e^{-N}))\)。两个快项的积分是 \(O_A(R_0^{-1/2})\)，由波向量 \(qR_0e_1-X\) 的零阶和一阶 Bessel 表示得到，\(q=1,2\)。慢项积分为 \(-iv_0/2\)。所以\par
+\eqfit{\lambda=-M\gamma e^{iR_0}/2,\quad v_f=(p+K_Np)/\lambda,\qquad
+ \|v_f-v_0\|\le C_A/M+C_{M,A}N^{-1/6}.
+ }{\tag{4}}
+\textbf{有限装置。} 由 (3)，\(T_g v=K_N s_g[v]\) 及其形状导数范数上界 \(\eta_N=O_M(R_0^{-1/2})\)。先取 \(M\) 使 (4) 首项小于 \(\delta/4\)，再取单个有限 \(N\) 使余项小于 \(\delta/4\)、\(\eta_N<1/2\)、\par
+\eqfit{2\eta_N(\|v_0\|+\delta)<\delta/4,\qquad
+ 4C_*\eta_N(\|v_0\|+\delta)<1/2 .}{}
+\(v(g)=(I-T_g)^{-1}v_f\) 落在所选背景球内，因为 \(\|v(g)-v_f\|\le 2\eta_N\|v_f\|\)。又有 \(Dv=(I-T_g)^{-1}(DT_g)v\)。于是 \(\mathcal G\circ v\) 压缩自映，得 \(g_*\)。对球内\textbf{每个} \(g\)，令 \(s_c=\lambda s_g[v(g)]\)。由定义\par
+\eqfit{p+K_N(p+s_c)=\lambda v(g).}{}
+故 \(p+s_c+W_N[p+s_c]\) 在中心区等于 \(\lambda(v(g)+s_g[v(g)])\)，并在所有盘壁为零。它由唯一性就是整个二维装置的总场。因此实际投影 \(\Phi_\infty(g)=S(g,v(g))\) 在开邻域恒等。对 \(S(\mathcal G(v),v)=0\) 求导后代入得\par
+\eqfit{D_*=D\Phi_\infty(g_*)=D_1S(g_*,v(g_*))
+ [I-D\mathcal G(v(g_*))Dv(g_*)].
+ }{\tag{5}}
+两因子均可逆。归一化后的通量因子也由第 3 节得到非零下界。至此冻结 \(M,N,R_0,Y_j,\varepsilon_j,\lambda\)。以后允许常数依赖这套装置。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{5. 真实自由核的独立复算}{part6}{\sffamily\bfseries\color{sea}\Large 5. 真实自由核的独立复算\par}\nopagebreak
+高维点记作 \((x,z')\)，\(\rho=|z'|=R+y\)，\(\mu=(n-2)/2\)，\(q_R=(\rho/R)^\mu\)。对轴对称场，径向 Laplace 项为 \(\partial_\rho^2+2\mu\partial_\rho/\rho\)，故\par
+\eqfit{q_R(-\Delta_n-1)U=(P+Q_R)(q_R U),\qquad
+ Q_R=\mu(\mu-1)/\rho^2,\qquad p_R=q_Rp .}{}
+此式只在 \(\rho>0\) 用。记 \(G_n(r)=\frac i4(2\pi r)^{-(n-2)/2}H^{(1)}_{(n-2)/2}(r)\)。用 \(q_R^{-1}f\) 的实际旋转源作 \(G_n\) 卷积，乘回 \(q_R\)，记为 \(\mathcal R_R f\)。对 \(D=|X-Y|\)，\(H=2\sqrt{\rho\rho'}\)，角积分前的因子是\par
+\(q_R(X)q_R(Y)^{-1}(\rho')^{n-2}=(\rho\rho')^{(n-2)/2}\)。置 \(t=H\sin(\varphi/2)\)，\(u=t^2/H^2\)，\(s_t=\sqrt{D^2+t^2}\)。对子午面积元的核是 \(I_n[1]\)，其中\par
+\eqfit{I_n[p_0]=|S^{n-3}|\int_0^H t^{n-3}(1-u)^{(n-4)/2}p_0(u)G_n(s_t)\,dt}{}
+对任意多项式 \(p_0\) 定义。三维时 \(|S^0|=2\)。由 \(G_{n+2}(s_t)=-(2\pi t)^{-1}\partial_tG_n(s_t)\)，对 \(n\ge3\) 分部积分，\par
+\eqfit{I_{n+2}[p_0]=I_n[(1-2u)p_0+2u(1-u)p_0'/(n-2)] .
+ }{\tag{6}}
+这里对 \(t^{n-2}(1-u)^{(n-2)/2}p_0\) 求导，两端为零，球面积比给出 \(1/(n-2)\)。\(n=3\) 时导出的端点奇性仍可积。七维连续两次产生 \(1-2u\) 和 \(1-8u(1-u)\)。四维到二维的下端点不能丢掉，直接有\par
+\eqfit{I_4[p_0]=p_0(0)G_2(D)-p_0(1)G_2(s_H)+
+ \int_0^H(2t/H^2)p_0'(u)G_2(s_t)\,dt .}{}
+在固定 \(0<\delta\le D\le C\) 时后两项为 \(O(H^{-1/2})\)，常权时积分为零。\par
+三维 \(I_3[p_0]=(2\pi)^{-1}\int_0^H e^{is_t}w(t)/s_t\,dt\)，\(w=p_0(u)/\sqrt{1-u}\)。在 \([0,H/2]\) 上 \(|w-p_0(0)|\le Ct^2/H^2\)，\(|w'|\le Ct/H^2\)。用 \(e^{is_t}/s_t=(it)^{-1}\partial_t e^{is_t}\) 对差分部积分，下端商趋零，得 \(O(H^{-1})\)。在 \([H/2,H-1]\) 上 \(|w|\le C\sqrt{H/(H-t)}\)，\(|w'|\le C\sqrt H(H-t)^{-3/2}\)，故 \(w/t\) 的端值和总变差为 \(O(H^{-1/2})\)。最后长度 1 的区间绝对积分同阶。无权振荡尾部从 \(H/2\) 起为 \(O(H^{-1})\)。将指数换成 \(e^{(i-\epsilon)s_t}\) 后以 \(i-\epsilon\) 代 \(i\)，尾估计一致。代换 \(t=D\sinh v\)，用 \(K_0\) 积分和连接式得\par
+\eqfit{\int_0^\infty e^{is_t}\frac{dt}{s_t}
+ =\lim_{\epsilon\downarrow0}K_0((\epsilon-i)D)
+ =\frac{\pi i}{2}H_0^{(1)}(D).}{}
+故两基例均给 \(p_0(0)G_2(D)+O(H^{-1/2})\)，(6) 保持零点值。\par
+在任意两个固定、闭包正距分离的有界环上 \(H\asymp R\)。核关于两点对称，分离区域上分别满足共轭后的齐次方程，这也可在固定角域内微分原高维核得到。设核差 \(E_R=I_n[1]-G_2(D)\)，则\par
+\eqfit{(-\Delta_X-\Delta_Y-2+Q_R(X)+Q_R(Y))E_R
+ =-(Q_R(X)+Q_R(Y))G_2(D).}{}
+在稍大分离区域右端各固定阶为 \(O(R^{-2})\)，系数一致光滑。乘积域内估计和 Sobolev 嵌入给任意固定 \(j\) 的 \(C^j\) 差 \(O(R^{-1/2})\)。未对移动积分端点直接求导。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{6. 在同一个穿孔域上构造解族}{part7}{\sffamily\bfseries\color{sea}\Large 6. 在同一个穿孔域上构造解族\par}\nopagebreak
+选固定大圆包住所有障碍及中心变形支撑。向外依次选两个闭包分离的过渡环 \(\mathcal A_1,\mathcal A_2\)。径向光滑函数 \(\alpha\) 在第一环由 1 降至 0，\(\chi\) 在第二环由 0 升至 1，导数支撑紧含各环。取 \(\beta\) 在装置及两环直至第二环外侧恒为一，在更远处降至零。取第 2 节的外圆再大，最后要求 \(R>2r_b\)。定义\par
+\eqfit{B=[P,\chi],\quad C_a=[P,1-\alpha],\quad
+ [P,m]w=-(\Delta m)w-2\nabla m\cdot\nabla w .}{}
+\(\Omega\) 取该外圆内删去 \(\overline{B_N\cup H_{g_*}}\) 的固定域。参考变形取\par
+\eqfit{F=H(g,\tau)\circ H(g_*,0)^{-1}+\zeta h ,}{}
+其中 \(h\in\mathbb R^2\)，\(\zeta\) 在参考人工端 \(\sigma=T\) 的领圈恒为 1，在稍大领圈外为零，支撑避开实际边界、中间圈和两环。取邻域使 \(F\) 为双 Lipschitz 同胚。这里复合的逆映射固定。\(F\) 在实际盘组、两环及 \(\beta\) 过渡处恒为恒等，在 \(h=0\) 时把参考柱逐点映至 \(P_{g,\tau}\)。改变实 \(h\) 不动实际域。\par
+\textbf{引入独立参数。} 写 \(t_0=1/R\)，\(Q^c=\beta\,\mu(\mu-1)t_0^2/(1+t_0 y)^2\)，\(p_{t_0}=(1+t_0 y)^\mu p\)，只在固定外圆内计算，\(Q^c\) 向外延零。第 2 节的拉回算子记为 \(A(g,\tau,h,t_0)\)。\(\beta\circ F=\beta\)，故 \(Q^c\circ F\) 在基点附近通过收敛幂级数解析，\(p_{t_0}\circ F\) 同理解析入 \(H^1\)。边界右端 \(b=(0,-\operatorname{Tr}_{\rm obs}(p_{t_0}\circ F))\) 解析。令 \(\mathscr H=L^2(\mathcal A_1)\)，\(J_f\) 表示第一环源的弱注入算子，第二分量为零。定义\par
+\eqfit{K_\infty=C_a(G_2*)B,\qquad K_R=C_a\mathcal R_R B:E\longrightarrow\mathscr H .}{}
+\(B:E\to L^2(\mathcal A_2)\) 有界。只在第一环读取值和一阶导数，第 5 节给 \(\|K_R-K_\infty\|\le C R^{-1/2}\)。二者在参考坐标中均与形状无关。\par
+把一个任意有界算子 \(\kappa:E\to\mathscr H\) 当作独立参数，在 \((g_*,0,0,0,K_\infty)\) 附近求解\par
+\eqfit{\begin{pmatrix} A&-J_f\\ \kappa&I\end{pmatrix}
+ \binom{w}{f}=\binom b0 .
+ }{\tag{7}}
+变量 \(w\) 在矩阵中表示拉回场，以下微分恒等式用实际坐标。基点 \(A=A_0\) 已可逆。取 \(w=A_0^{-1}J_f f\)，作 DtN 出射扩张。\(\chi w\) 向障碍内延零后是全平面出射解，\(P(\chi w)=Bw\)，因为 \(\chi f=0\)。故 \(G_2*Bw=\chi w\)，全空间出射齐次解为零可用任意大圆的第 2 节虚部论证。于是 \(K_\infty A_0^{-1}J_f=0\)，Schur 补恰为 \(I\)。同一消去对非零边值和所有邻近实形状在 \(t_0=0\) 时成立，所以 \(\kappa=K_\infty,t_0=0\) 时 \(f=0\)，\(w\) 就是实际二维装置的散射场。\par
+由有界算子的解析求逆，(7) 给出联合实解析的 \((w,f)\)。在基点附近取开乘积球，固定有限阶所需的所有导数在更小球内有界，这由各阶导数在基点连续得到，不用无穷维球紧性。沿 \((0,K_\infty)\) 到 \((1/R,K_R)\) 的线段积分，对 \((g,\tau,h)\) 的任意预定有限阶导数均得\par
+\eqfit{\|w_R-w_\infty\|_{H^1(\Omega)}+\|f_R\|_{\mathscr H}=O(R^{-1/2}).
+ }{\tag{8}}
+这里以及后文的导数估计取多线性算子范数。\(\kappa\) 的非物理取值只用于固定空间上的比较，绝未假设 \(K_R\) 在 \(1/R=0\) 可微或解析。\par
+\textbf{验证实际参数。} 取 \(\kappa=K_R\)，\(t_0=1/R\)。在第二环的邻域，\(w\) 满足光滑系数的齐次方程，故 \(Bw\) 为光滑紧源。令 \(z=\mathcal R_R Bw\)，\(s_R=(1-\chi)w+(1-\alpha)z\)。支撑及 \(\beta=1\) 的选取给出\par
+\eqfit{(P+Q_R)s_R=f-Bw+Bw+C_a z=0}{}
+为分布恒等式，最后一步用 (7) 第二行。\(f=-C_a z\) 也光滑且紧含第一环。直接在有限 \(R\) 检查平面消去时，须保留\par
+\(G_2*Bw=\chi w+G_2*(\chi Q^c w)\)。(7) 只在 \(t_0=0\) 使用精确消去。装置附近 \(s_R=w\)，故 \(p_R+s_R\) 的障碍迹全零。实际场在开外域由内正则性光滑。实际边界在解析性尚未证明前已由 \(s\ge6\) 和 Sobolev 嵌入给出至少 \(C^2\) 局部图。近边界总场满足光滑势下的齐次方程和零迹，局部 Dirichlet \(H^2\) 正则性与二维嵌入给出连续到壁的代表。无需穿过人工坐标接缝做边界正则推断。\par
+在 \(\rho>0\) 定义 \(U=e^{ix}+q_R^{-1}s_R\)。靠近轴和足够远处，散射项恰为\par
+\eqfit{G_n*\widetilde f,\qquad
+ \widetilde f(x,z')=
+ q_R(x,|z'|-R)^{-1}(Bw)(x,|z'|-R),}{}
+在源支撑外取零来定义 \(\widetilde f\)。该源光滑、紧支撑、远离轴，因此卷积给出整条轴附近的光滑齐次延拓。固定有限 \(R\)，若 \(Y\) 在源支撑上，则 \(|r\omega-Y|=r-\omega\cdot Y+O(r^{-1})\)，径向导数为 \(1+O(r^{-2})\)，均对方向一致。Hankel 渐近及导数递推给出，\(a_n=(n-1)/2\) 时\par
+\eqfit{r^{a_n}e^{-ir}(U-p)(r\omega)=
+ c_n\int e^{-i\omega\cdot Y}\widetilde f(Y)\,dY+O(r^{-1}),\qquad
+ r^{a_n}(\partial_r-i)(U-p)=O(r^{-1}).}{}
+\(c_n\) 为 \(G_n\) 的出射首项常数，\(p\) 在高维仍表示 \(e^{ix}\)。这同时验证方向一致的复远场余项和真实 Sommerfeld 条件。无需对 \(R\) 一致的无穷远展开。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{7. 物理迹、形状导数及精确壁}{part8}{\sffamily\bfseries\color{sea}\Large 7. 物理迹、形状导数及精确壁\par}\nopagebreak
+\textbf{端点不丢阶。} 在 \(h=0\) 的中心柱上，用 (7) 的解定义\par
+\eqfit{V=\lambda^{-1}(p_{t_0}+w)\circ P_{g,\tau},\quad
+ C=|P_g'|^2\left(1-\frac{\mu(\mu-1)t_0^2}
+ {(1+t_0\Im P_{g,\tau})^2}\right).}{}
+此处 \(w\) 是实际坐标的辅助散射场。即使 \(\kappa\) 任意靠近 \(K_\infty\)，第一环源也在柱外，柱方程和内端零迹仍成立。\(V\) 由拉回场在固定参考柱上的限制得到，解析入 \(H^1\)。\(C\) 由第 1 节的代数性质解析入 \(\mathcal B_{s-1}\)。先前的严格余量确保缩小参数球后可用 (1)。\par
+对固定实 \((g,\tau,t_0)\) 及实际参数 \(\kappa=K_R\) 或 \(K_\infty\)，改变实 \(h\) 后，物理辅助场及 \(f\) 不变。理由是相同物理解用新映射拉回后仍满足 (7)，两个环的坐标均未改变，联立逆唯一。这里有一个细节。任意邻近 \(\kappa\) 未必只读取第二环。为使这个结论在整个参数邻域也成立，将 (7) 的独立参数空间明确取为闭线性子空间\par
+\eqfit{\mathscr K=\{\kappa\in\mathcal L(E,\mathscr H):\quad
+ \ker B\subset\ker\kappa\}.}{}
+它是点值核的交，包含 \(K_\infty,K_R\) 及比较线段。两个拉回场之差被 \(B\) 消去，因而也被 \(\kappa\) 消去。第 6 节的解析逆限制到该空间即可。由此端点恒等式、旋转重参数化和后面的隐函数可在同一参数空间使用。\par
+在参考端圈领圈上 \(F_{g,\tau,h}=F_{g,\tau,0}+h\)。实际域内物理解在那里光滑。对 \(h\) 取任意固定阶导数后，拉回的 \(H^1\) 导数正是相应物理导数的拉回。可对固定参数用紧子领圈上的光滑 Taylor 展开验证，链式法则只需固定 \(F\) 的一阶有界导数。把参考柱末端的固定迹取出，得\par
+\eqfit{Z_\nu=(\partial_X^\nu[\lambda^{-1}(p_{t_0}+w)])\circ\Gamma,
+ \qquad \Gamma=P_{g,\tau}(T+i\cdot)}{}
+对 \(|\nu|\le s\) 联合解析入 \(L^2\)。因 \(\Gamma'\in H^{s-1}\)，在实参数上有\par
+\eqfit{\partial_\theta Z_\nu=\sum_{j=1}^2 Z_{\nu+e_j}\Gamma'_j .}{}
+若 \(|\nu|+q\le s\)，右端由上一阶归纳和有界乘法 \(H^{s-1}\times H^{q-1}\to H^{q-1}\) 解析入 \(H^{q-1}\)。函数及其导数的闭图范数等价于 \(H^q\) 范数，故得到 \(Z_\nu\) 入 \(H^q\) 的联合解析性。这里 \(q\) 从 1 到 \(s\)，最后 \(Z=Z_0\in H^s\)。没有对任意 Sobolev 输入的平移群求算子导数。\par
+\textbf{整条观察映射。} (1) 现在适用于这个实际柱解。定义\par
+\eqfit{\Psi(g,\tau,t_0,\kappa)=\Pi(e^{-i\theta}V(L)/J_1'(b)).}{}
+这是入 \(\Pi\mathcal Y\) 的联合实解析映射，\(\Psi(g,0,0,K_\infty)=\Phi_\infty(g)\)。取基点邻域使一阶及混合二阶导数有界。沿第 6 节的线段积分，\(\Phi_R(g)=\Psi(g,0,1/R,K_R)\) 满足\par
+\eqfit{\sup_{g\in\mathcal U}
+ \big(\|\Phi_R(g)-\Phi_\infty(g)\|_{\mathcal Y}
+ +\|D_g\Phi_R(g)-D_g\Phi_\infty(g)\|_{\mathcal X\to\Pi\mathcal Y}\big)
+ \le C(R^{-1}+\|K_R-K_\infty\|)=O(R^{-1/2}).
+ }{\tag{9}}
+\(\mathcal U\) 是 \(g_*\) 的同一个固定开球。对 \(V\) 入 \(\mathcal B_s\) 同样成立。指数宽度仍是 \(L\)。这个推导不把高维形状导数收敛当成独立输入。\par
+\textbf{先消除标量。} (5) 是 \(\Psi\) 的实际形状偏导。联合隐函数定理给出唯一邻近解析解 \(g=G(\tau,t_0,\kappa)\)，且 \(D_g\Psi\) 由连续性保持可逆。取任意充分大但有限的 \(R\)，\(g_R=G(0,1/R,K_R)\)，则 \(\|g_R-g_*\|_{\mathcal X}=O(R^{-1/2})\)。由 (8) 及第 3、4 节的归一化和 (2) 的连续性，\(|\mathfrak l(V,C)|\) 在此处至少为 \(|\mathfrak l_0|/2\)。系数为实，故剩余标量严格为零。此时 \(V(0)=V(L)=0\)，两条等式均对每个角度成立。\par
+\textbf{再检验内壁解析性。} 固定这个 \(R\)，置 \(g_R^\tau(\xi)=g_R(\xi-i\tau)\)。逐模乘 \(e^{-im\tau}\)，保持零模和范数，以四倍原平方和控制差平方，故在 \(\mathcal X\) 中连续。恒等式\par
+\eqfit{e^{-i\tau}P_{g_R^\tau}(\xi)=P_{g_R}(\xi-i\tau)}{}
+说明每条实际纬圈的像集和内域不变。所有盘、入射、轴、两环和物理源方程均相同。将原解重新拉回，由 (7) 唯一性得到同一物理场。因中间圈已全零，\(\Psi(g_R^\tau,\tau,1/R,K_R)=0\)。由连续性及局部唯一性，\(g_R^\tau=G(\tau,1/R,K_R)\)，故该轨道实解析。对任意 \(\theta_0\)，固定泛函 \(g\mapsto g(i\theta_0)\) 在 \(\mathcal X\) 连续。代入 \(\tau=\theta_0-\theta\) 即得 \(g_R(i\theta)\) 在 \(\theta_0\) 附近实解析。中间圈由开柱全纯性解析，两圈切向导数均不为零。这里的辅助旋转没有旋转高维入射，也没有先验使用解析内壁。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{8. 逐项核查物理结论}{part9}{\sffamily\bfseries\color{sea}\Large 8. 逐项核查物理结论\par}\nopagebreak
+所有子午域均在 \(\rho>R/2\)。令\par
+\eqfit{\operatorname{Rot}_R(E)=\{(x,(R+y)\omega):(x,y)\in E,\ \omega\in S^{n-2}\},
+ \quad D_-=\operatorname{Rot}_R(B_N\cup H_{g_R}),\quad
+ D_+=\operatorname{Rot}_R(B_N\cup O_{g_R}).}{}
+去轴坐标的逆为 \((x,z')\mapsto(x,|z'|-R,z'/|z'|)\)，所以在远离轴的域上闭包和边界均按乘积对应。子午域为圆盘或 Jordan 内域，后者由 Riemann 映射与开盘微分同胚。正则解析子午曲线局部有解析定义函数，取负侧为内域。复合 \((x,z')\mapsto(x,|z'|-R)\) 后，因该映射微分满秩，定义函数微分仍非零。高维距离平方比子午距离平方多 \(\rho\rho'|\omega-\omega'|^2\ge0\)。故分量有要求的拓扑及分离性。中间的非空开环给出 \(D_-\subsetneq D_+\) 和 \(\overline{D_-}\subsetneq\overline{D_+}\)。公共分量使 \(\overline{D_-}\subset D_+\) 一般不成立，也不需要。\par
+在半平面 \(y>-R\) 中给各闭域取互离的稍大闭领域，避开给定的两个外点和半平面边界。把连接路径首入、末出各领域间的整段替换为外领圈弧，有限次后即避开全部闭障碍。在全平面同一论证给出第 2 节所用连通性。去轴外域为这个半平面外域与连通的 \(S^{n-2}\) 的乘积。轴上各点以无障碍短线段接入，故两个完整外域均道路连通。\par
+第 6 节给出的同一 \(U\) 在小障碍外经典解方程、连续到边界，并在全部实际壁上为零。由第 7 节及 \(q_R\ne0\)，它在大障碍的新增壁也严格为零。限制到大障碍外得到第二组的解。出射唯一性也可直接核查。对同一障碍两个解的差，外球面虚通量由零壁和实系数为零，Sommerfeld 条件展开平方得球面积分 \(\int_{|z|=r}|u|^2\to0\)。外部每个球谐模在该积分中的贡献趋零，由球谐展开和径向 Bessel 方程，乘 \(r^{(n-1)/2}\) 的各径向解有 \(A e^{ir}+B e^{-ir}+o(1)\) 的渐近，趋零迫使两常数为零。故外球外全零，唯一延拓给出外域全零。零壁的 Green 公式对通常有限能量解成立，连续到光滑零边界的经典解亦可局部用 Dirichlet 边界正则性。两散射场本已在同一远区逐点相等，故第 6 节给出的复远场各方向一致。\par
+取 \(Q\in SO(n)\) 使 \(Qe_1=d\)。障碍换为 \(k^{-1}QD_\pm\)，总场换为 \(U(kQ^T z)\)。入射正是 \(e^{ikd\cdot z}\)，方程波数变为 \(k\)。加权出射余项乘 \(k^{1-a_n}\)，远场换为 \(k^{-a_n}F(Q^T\omega)\)，误差仍对方向一致为 \(O(r^{-1})\)。可将同一个散射场在小障碍内部任意补值，将远场在单位球面外任意补值，满足物理命题的全空间函数记号。证毕。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{9. 反方复核结论与界线}{part10}{\sffamily\bfseries\color{sea}\Large 9. 反方复核结论与界线\par}\nopagebreak
+\par\small  尝试推翻的环节   /   实际核验结果 \par\normalsize
+\par\small  二维固定背景可逆，但完整反馈可能奇异   /   (3)–(5) 在开球验证物理恒等式并控制反馈导数 \par\normalsize
+\par\small  微盘越多，穿孔域估计可能失控   /   §4 在选盘前只用单中心和全角模边界估计，§6 的穿孔域已固定 \par\normalsize
+\par\small  递推丢端点，或三维极限差一项齐次解   /   §5 分开处理四维下端点，三维以一致 Abel 极限固定常数 \par\normalsize
+\par\small  平面卷积在有限半径错误消去   /   §6 只在极限取 Schur 补恒等，有限半径解完整方程 \par\normalsize
+\par\small  解析参数化的假源改变了实际物理解   /   §7 限制独立参数于消去 \(\ker B\) 的闭子空间 \par\normalsize
+\par\small  端迹或形状导数损失带宽   /   §7 先作局部常向量平移，再升阶，最后才作带权恢复 \par\normalsize
+\par\small  通量需先验梯度迹收敛   /   (2) 只要求实际柱解的 \(H^1\) 与系数的 \(L^\infty\) 收敛 \par\normalsize
+\par\small  旋转协变预设内壁解析   /   §7 只先用轨道强连续和精确零壁 \par\normalsize
+\par\small  轴奇性或远场只在部分方向成立   /   §6 轴邻域与整个远区均为真实高维卷积 \par\normalsize
+本稿采用外圆精确 DtN 的书面路线。Lean 主定理另用穿孔圆盘和三个过渡带实现同一类障碍的非唯一性。形式陈述要求分量与所列乘积空间同胚。上文微分同胚及具体公共部分的说明属于书面构造。两种表述的核验范围见核验记录。本次复核属于项目内部检查，未经外部同行评议。\par\end{document}

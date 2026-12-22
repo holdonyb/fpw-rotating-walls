@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont{Microsoft YaHei}}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}}
+\usepackage{amsmath,amssymb,graphicx,xcolor,fancyhdr,hyperref}
+\providecommand{\mathscr}{\mathcal}
+\usepackage[margin=22mm,headheight=18pt]{geometry}
+\definecolor{deep}{HTML}{142E46}
+\definecolor{sea}{HTML}{00685E}
+\definecolor{redwood}{HTML}{AB4B15}
+\hypersetup{pdfauthor={},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily DOUBLE WALLS  /  $n\ge3$}
+\fancyhead[R]{\color{deep}\small\sffamily HISTORY.ZH}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=false}
+\newsavebox{\fboxmath}
+\newcommand{\eqfit}[2]{\sbox{\fboxmath}{\(\displaystyle #1\)}
+\[\ifdim\wd\fboxmath>0.9\linewidth
+\resizebox{.9\linewidth}{!}{\usebox{\fboxmath}}\else\usebox{\fboxmath}\fi #2\]}
+\begin{document}
+
+\hypersetup{pdftitle={构造的演变与核对记录}}
+\par\bigskip\leavevmode\pdfbookmark[0]{构造的演变与核对记录}{part1}{\sffamily\bfseries\color{deep}\LARGE 构造的演变与核对记录\par}\nopagebreak
+\par\bigskip\leavevmode\pdfbookmark[1]{平面原型}{part2}{\sffamily\bfseries\color{sea}\Large 平面原型\par}\nopagebreak
+最初的两条零壁来自 \(J_1(r)e^{i\theta}\)。把这个场作为入射可以立刻看到两条圆，但此时入射含有一个连续的方向分布。二维方案用有限个被动微盘产生近似的中心场，再求解完整零迹方程。高维工作采用\href{https://github.com/holdonyb/fpw-two-walls/tree/ecb4057577e6951fcd70cc4dde974a1d3d394679}{二维项目的固定版本}作为书面依据。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{两个半径为何必须分开}{part3}{\sffamily\bfseries\color{sea}\Large 两个半径为何必须分开\par}\nopagebreak
+盘组的半径 \(R_0=N/5\) 参与形成中心场。先选取足够好的有限装置，然后固定每一个盘、入射归一化以及投影。只有在这个阶段之后才引入轴到中心的距离 \(R\)。因此允许误差常数依赖于已经选好的装置。把两个半径一起放大就需要额外的一致性证明。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{为何出现两个过渡环}{part4}{\sffamily\bfseries\color{sea}\Large 为何出现两个过渡环\par}\nopagebreak
+若直接在待求的墙面上比较旋转前后的基本解，核的对角奇性和形状导数同时出现。分离过渡环使高维自由核只在两块相隔正距的固定集合之间使用。在装置所在的区域，求解的依然是带小势的平面外问题。这个安排把出射条件、近壁正则性和反馈可逆性分成可以分别检查的命题。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{形式化带来的修订}{part5}{\sffamily\bfseries\color{sea}\Large 形式化带来的修订\par}\nopagebreak
+用半角变量积分后，降维公式两端的边界项同时消失。七维算例能检测算子次序。先用 \(m=3\) 作用于 1，再用 \(m=1\) 作用于 \(1-2u\)，结果是 \(1-8u(1-u)\)。次序相反会错误地得到 \(1-16u(1-u)/3\)。回归检查同时验证积分递推的次序和最后的多项式。\par
+另一个改动涉及内壁。候选形状只需有足够的有限阶正则性。若一开始就要求实解析，可能把结论放进前提。最终证明先用通量消掉投影遗留的一维分量，再由同一物理域上的角移等式和隐函数的局部唯一性，得到内壁的解析轨道。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{结论如何接上实际物理场}{part6}{\sffamily\bfseries\color{sea}\Large 结论如何接上实际物理场\par}\nopagebreak
+工作中最容易高估完成度的一步，是从“给定合适的场可以得到反例”走到“这样的场确实存在”。现在可以顺着三份文件复核。ArenaPhysical给出有限半径的实际场和旋转等式。ArenaFlat把极限场逐点认回同一阵列产生的平面场。ArenaMatch证明它们共用同一套归一化和形状参数。这样才可在主定理中去掉最后一个前提。\par
+独立问题陈述还换了一种表述法。它直接在单位球面上取连续远场，用 Mathlib 的拉普拉斯算子写方程。形式核验和这项陈述复核均属于本项目。外部同行评议仍然有价值。\par\end{document}

@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+
+\usepackage{amsmath,amssymb,graphicx,xcolor,fancyhdr,hyperref}
+\providecommand{\mathscr}{\mathcal}
+\usepackage[margin=22mm,headheight=18pt]{geometry}
+\definecolor{deep}{HTML}{142E46}
+\definecolor{sea}{HTML}{00685E}
+\definecolor{redwood}{HTML}{AB4B15}
+\hypersetup{pdfauthor={},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily DOUBLE WALLS  /  $n\ge3$}
+\fancyhead[R]{\color{deep}\small\sffamily HISTORY.EN}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=false}
+\newsavebox{\fboxmath}
+\newcommand{\eqfit}[2]{\sbox{\fboxmath}{\(\displaystyle #1\)}
+\[\ifdim\wd\fboxmath>0.9\linewidth
+\resizebox{.9\linewidth}{!}{\usebox{\fboxmath}}\else\usebox{\fboxmath}\fi #2\]}
+\begin{document}
+
+\hypersetup{pdftitle={Development and checks of the construction}}
+\par\bigskip\leavevmode\pdfbookmark[0]{Development and checks of the construction}{part1}{\sffamily\bfseries\color{deep}\LARGE Development and checks of the construction\par}\nopagebreak
+\par\bigskip\leavevmode\pdfbookmark[1]{Planar starting point}{part2}{\sffamily\bfseries\color{sea}\Large Planar starting point\par}\nopagebreak
+The two nodal circles of \(J_1(r)e^{i\theta}\) give a starting picture. Using this entire field as the illumination would require a continuous distribution of directions. The planar construction produces a nearby central field with finitely many passive disks and solves the full zero-trace equation. The written argument refers to a \href{https://github.com/holdonyb/fpw-two-walls/tree/ecb4057577e6951fcd70cc4dde974a1d3d394679}{fixed revision of the planar project}.\par
+\par\bigskip\leavevmode\pdfbookmark[1]{Why there are two radii}{part3}{\sffamily\bfseries\color{sea}\Large Why there are two radii\par}\nopagebreak
+The array radius \(R_0=N/5\) helps generate the central field. Choose a sufficiently accurate finite array, freeze each disk, the normalization and the projection, then introduce the distance \(R\) to the axis. Error constants can therefore depend on the chosen array. A simultaneous limit of both radii would require further uniform estimates.\par
+\par\bigskip\leavevmode\pdfbookmark[1]{Why the construction acquired two transition annuli}{part4}{\sffamily\bfseries\color{sea}\Large Why the construction acquired two transition annuli\par}\nopagebreak
+Comparing fundamental solutions on a moving wall mixes diagonal singularities with shape derivatives. Separated transitions use the high-dimensional free kernel only between two fixed sets a positive distance apart. Near the apparatus one still solves a planar exterior problem with a small potential. Radiation, wall regularity and feedback invertibility can then be examined separately.\par
+\par\bigskip\leavevmode\pdfbookmark[1]{Revisions during formalization}{part5}{\sffamily\bfseries\color{sea}\Large Revisions during formalization\par}\nopagebreak
+The half-angle integral makes both boundary terms vanish in each descent. Dimension seven detects a reversal of the operators. Apply \(m=3\) to 1 and then \(m=1\) to \(1-2u\), obtaining \(1-8u(1-u)\). Reversing the order would incorrectly give \(1-16u(1-u)/3\). The regression test checks both the order in the integral identity and the resulting polynomial.\par
+A trial wall only needs finite regularity. Requiring an analytic boundary at that stage could assume the desired conclusion. The proof first uses flux to remove the last scalar. An exact rotation identity on the same physical domain and local uniqueness of the implicit solution then give an analytic orbit for the inner wall.\par
+\par\bigskip\leavevmode\pdfbookmark[1]{Where the physical field enters}{part6}{\sffamily\bfseries\color{sea}\Large Where the physical field enters\par}\nopagebreak
+An implication from a suitable family of fields is useful only after the fields have been constructed. Three files locate the relevant step. ArenaPhysical supplies the physical fields and the rotation identity at finite radius. ArenaFlat identifies the limiting field pointwise with the response of the same planar array. ArenaMatch matches their normalization and shape parameters. This discharges the last premise of the main proof.\par
+A separate formulation puts the continuous profile directly on the unit sphere and writes the equation with Mathlib’s Laplacian. The statement check and the kernel runs are part of this project. Independent peer review remains valuable.\par\end{document}

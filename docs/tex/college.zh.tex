@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont{Microsoft YaHei}}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}}
+\usepackage{amsmath,amssymb,graphicx,xcolor,fancyhdr,hyperref}
+\providecommand{\mathscr}{\mathcal}
+\usepackage[margin=22mm,headheight=18pt]{geometry}
+\definecolor{deep}{HTML}{142E46}
+\definecolor{sea}{HTML}{00685E}
+\definecolor{redwood}{HTML}{AB4B15}
+\hypersetup{pdfauthor={},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily DOUBLE WALLS  /  $n\ge3$}
+\fancyhead[R]{\color{deep}\small\sffamily COLLEGE.ZH}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=false}
+\newsavebox{\fboxmath}
+\newcommand{\eqfit}[2]{\sbox{\fboxmath}{\(\displaystyle #1\)}
+\[\ifdim\wd\fboxmath>0.9\linewidth
+\resizebox{.9\linewidth}{!}{\usebox{\fboxmath}}\else\usebox{\fboxmath}\fi #2\]}
+\begin{document}
+
+\hypersetup{pdftitle={从平面截面到空间中的出射波}}
+\par\bigskip\leavevmode\pdfbookmark[0]{从平面截面到空间中的出射波}{part1}{\sffamily\bfseries\color{deep}\LARGE 从平面截面到空间中的出射波\par}\nopagebreak
+\par\bigskip\leavevmode\pdfbookmark[1]{1　为什么无限长的圆柱没有解决问题}{part2}{\sffamily\bfseries\color{sea}\Large 1　为什么无限长的圆柱没有解决问题\par}\nopagebreak
+把二维解 \(u(x,y)\) 当成三维函数 \(u(x,y,z)=u(x,y)\)，沿第三个方向的二阶导数确实为零。然而任何非零散射场在固定 \(x,y\) 后沿 \(z\) 方向都不衰减。相应障碍也会无限延伸。于是我们需要把第三个方向弯成一圈。弯曲的代价可以写成一道微分题。\par
+\begin{center}\includegraphics[width=.96\linewidth]{../figures/rotation.pdf}\end{center}
+\par\bigskip\leavevmode\pdfbookmark[1]{2　把一阶导数消掉}{part3}{\sffamily\bfseries\color{sea}\Large 2　把一阶导数消掉\par}\nopagebreak
+在 \(n\) 维设 \(\mu=(n-2)/2\)，\(\rho=|z'|\)。固定轴坐标，记 \(U=\rho^{-\mu}V\)，暂时省略常数。先算一次导数，再算第二次。\par
+\eqfit{\begin{aligned}
+U'&=\rho^{-\mu}V'-\mu\rho^{-\mu-1}V,\\
+U''&=\rho^{-\mu}V''-2\mu\rho^{-\mu-1}V'+\mu(\mu+1)\rho^{-\mu-2}V .
+\end{aligned}}{}
+将 \(2\mu U'/\rho\) 加到第二行，含 \(V'\) 的两项相消。剩下的零阶系数是 \(\mu(\mu+1)-2\mu^2=-\mu(\mu-1)\)。原方程取负拉普拉斯，所以势的符号还要翻转一次。三维势是 \(-1/(4\rho^2)\)，四维为零，五维是 \(3/(4\rho^2)\)。\par
+\textbf{检验题}　四维的势为零，能把平面解原样拿来吗？还有两关。入射变成 \((1+y/R)e^{ix}\)，而且物理场在轴上必须光滑。四维自由核中恰有一项负责轴条件。令 \(D=|X-Y|\)，把源点关于 \(y=-R\) 反射，距离平方增加了 \(4\rho\rho'\)。因此\par
+\eqfit{K_4=G_2(D)-G_2(\sqrt{D^2+4\rho\rho'}).}{}
+轴上两项相消。固定截面上第二项的量级是 \(R^{-1/2}\)。这说明只估计局部势会错过量级更大的全局误差。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{3　怎样知道两次拼接不会互相破坏}{part4}{\sffamily\bfseries\color{sea}\Large 3　怎样知道两次拼接不会互相破坏\par}\nopagebreak
+用标量模拟联立问题。设 \(w-f=b\)，\(\epsilon w+f=0\)。直接算得 \(w=b/(1+\epsilon)\) 和 \(f=-\epsilon b/(1+\epsilon)\)。当 \(\epsilon\) 很小时，辅助源很小，却能精确消除第二行的误差。\par
+实际问题的第一行是 \(Aw-Jf=b\)，第二行是 \(Kw+f=0\)。把 \(w=A^{-1}(b+Jf)\) 代入，得到\par
+\eqfit{(I+KA^{-1}J)f=-KA^{-1}b.}{}
+在平面极限，第二环的自由辐射回到第一环时恰为零。检验方法是在整个平面上对 \(\chi w\) 使用出射唯一性。因为 \(\chi\) 在第一环为零，那里看不到 \(\chi w\)。所以 \(KA^{-1}J=0\)。高维情况下，只需估计两个分离环之间的误差。这一步免去了在移动壁上微分奇异核。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{4　为什么指数少一点也会出问题}{part5}{\sffamily\bfseries\color{sea}\Large 4　为什么指数少一点也会出问题\par}\nopagebreak
+\begin{center}\includegraphics[width=.96\linewidth]{../figures/width.pdf}\end{center}
+图中画的是包络 \(e^{-m d(\sigma)}\)，其中 \(d(\sigma)=\min(\sigma,2L-\sigma)\)。它来自模方程 \(-u''+m^2u=0\) 的衰减支。图的右边把它乘回 \(e^{m d(\sigma)}\)。这是检验范数的模型，不能据此把所有真实模都当作这个函数。\par
+考虑只有一个角模的输入。若从内端到中间的传递把系数缩小 \(e^{-mL}\)，恢复时必须乘以 \(e^{mL}\)。如果误差只知道小于 \(\delta e^{-m(L-0.01)}\)，恢复后只能保证小于 \(\delta e^{0.01m}\)。取 \(m=1000\)，放大因子已经超过 22000。任意固定的小数 \(\delta\) 都无法控制全部模。\par
+真正有用的是三角不等式 \(d(\sigma)-d(t)\le|\sigma-t|\)。把 Green 核夹在两个权之间，指数相消后最多为 \(1/(2m)\)。对长度 \(T\) 积分，得到 \(T/(2m)\)，恰好补回一次角导数。再多要一次导数就超出了这个估计。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{5　消掉最后一个实数}{part6}{\sffamily\bfseries\color{sea}\Large 5　消掉最后一个实数\par}\nopagebreak
+把方程乘以共轭场积分。梯度平方与实势乘以模平方都是实数。取虚部后只剩边界通量。内壁为零。外壁如果还剩 \(icJ_1'(b)e^{i\theta}\)，代进去就得到\par
+\eqfit{0=-cJ'_1(b)\Re\int_0^{2\pi} e^{-i\theta}V_\sigma(L,\theta)\,d\theta .}{}
+在参考场 \(J_1(ae^\sigma)e^{i\theta}\) 上计算最后的积分得到 \(2\pi bJ_1'(b)\)。零点简单，所以它非零，充分小的扰动仍保留这一点。唯一可能就是 \(c=0\)。至此可把外圈变成新的声软边界，公共外场保持原样。\par\end{document}

@@ -1,0 +1,465 @@
+Rotating.collision_of_trials {n : ℕ} {k L : ℝ} {d : Rotating.Point n} {s K : ℕ} {hL : 0 < L} {hs : 1 ≤ s} {c : ℝ}
+  (hc : c ≠ 0) (D : FPW.ModeBanach.Space ≃L[ℝ] FPW.ModeBanach.Space) (F : FPW.ModeBanach.Space → FPW.ModeBanach.Space)
+  (x : FPW.ModeBanach.Space) (r : ℝ) (hr : 0 < r)
+  (family : ∀ g ∈ Metric.closedBall x r, ∃ t, F g = t.column.projected c) (small : ‖D.symm (F x)‖ ≤ r / 2)
+  (df : ∀ y ∈ Metric.closedBall x r, DifferentiableAt ℝ F y)
+  (bound :
+    ∀ y ∈ Metric.closedBall x r, ‖ContinuousLinearMap.id ℝ FPW.ModeBanach.Space - ↑D.symm ∘SL fderiv ℝ F y‖ ≤ 1 / 2) :
+  Rotating.collision k d
+'Rotating.collision_of_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.angular_weight_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.analytic_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.glued' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Rotating.Block
+MODULE Rotating.Glue
+MODULE Rotating.Geometry
+MODULE Rotating.Kernel
+MODULE Rotating.Meridian
+MODULE Rotating.Orbit
+MODULE FPW.Prelude
+MODULE FPW.StripKernel
+MODULE FPW.StripAlgebra
+MODULE FPW.StripInverse
+MODULE Rotating.Potential
+MODULE FPW.ModeBlock
+MODULE FPW.WallRecovery
+MODULE FPW.ImplicitWall
+MODULE FPW.Nicholson
+MODULE FPW.BesselJ
+MODULE FPW.BesselZeros
+MODULE FPW.ModeBanach
+MODULE FPW.WallProjection
+MODULE FPW.WallFlux
+MODULE Rotating.Continuation
+MODULE Rotating.Strip
+MODULE Rotating.Contract
+MODULE Rotating.Reduction
+MODULE Rotating.Critical
+MODULE Rotating.Limit
+MODULE Rotating.Descent
+MODULE Rotating.AngularLimit
+MODULE Rotating.Four
+MODULE Rotating.RadialKernel
+MODULE Rotating.Factor
+MODULE Rotating.Oscillation
+MODULE Rotating.Split
+MODULE Rotating.Spherical
+MODULE Rotating.Tail
+MODULE Rotating.Rate
+MODULE Rotating.Planar
+MODULE Rotating.Return
+MODULE Rotating
+MODULE Exterior.Distance
+MODULE Exterior.Radial
+MODULE Exterior.Translate
+MODULE Exterior.Source
+MODULE Exterior.Radiation
+MODULE Exterior.Ladder
+MODULE FPW.HankelKernel
+MODULE FPW.HankelMoments
+MODULE FPW.HankelODE
+MODULE FPW.HankelWronskian
+MODULE FPW.HankelLog
+MODULE FPW.Hankel
+MODULE Exterior.BaseTwo
+MODULE Exterior.Raise
+MODULE Exterior.Free
+MODULE Exterior.Pole
+MODULE Exterior.Family
+MODULE Exterior.Mixed
+MODULE Exterior.Assembly
+MODULE Exterior.CoupledLimit
+MODULE Exterior
+MODULE LineTest
+MODULE RotationTest
+MODULE WidthTest
+MODULE AreaTest
+MODULE RingMass
+MODULE PDETest
+MODULE GreenLocal
+MODULE RingLimit
+MODULE FluxTest
+MODULE WeakGreen
+MODULE InverseTest
+MODULE LocalIntegral
+MODULE Packet
+MODULE SpliceTest
+MODULE EndProduct
+MODULE EndAlgebra
+MODULE EndRaise
+MODULE EndTower
+MODULE EndLimit
+MODULE Checked
+MODULE LineID
+MODULE LineLimits
+MODULE LineODE
+MODULE LineRadiation
+MODULE LineProof
+MODULE RingOperator
+MODULE ShellTransfer
+MODULE ShellGeometry
+MODULE ShellPair
+MODULE ShellSolve
+MODULE WeakInverse
+MODULE WeakCut
+MODULE WeakSolve
+MODULE PhysicalLimit
+MODULE FeedbackLip
+MODULE FPW.Feedback
+MODULE FPW.FeedbackAssembly
+MODULE FeedbackSelect
+MODULE FeedbackArray
+MODULE CutProduct
+MODULE CutLocal
+MODULE CutField
+MODULE NormLap
+MODULE AxisLap
+MODULE AxisSource
+MODULE Research
+MODULE AxisSymmetry
+MODULE AxisRead
+MODULE ScaleLap
+MODULE ScaleFar
+MODULE ScaleGeometry
+MODULE ScaleWave
+MODULE AxisField
+MODULE VolumeSplit
+MODULE HalfPolar
+MODULE AngleExact
+MODULE FiberKernel
+MODULE VolumeReturn
+MODULE FiberBounds
+MODULE MeridianReturn
+MODULE CompactShell
+MODULE AvoidRadius
+MODULE ZeroExterior
+MODULE ZeroCritical
+MODULE CircleTrace
+MODULE ClassicalColumn
+MODULE MiddleField
+MODULE PhysicalWall
+MODULE EnergyFreq
+MODULE EnergyLow
+MODULE EnergyTotal
+MODULE EnergySpace
+MODULE EnergyMass
+MODULE EnergyBand
+MODULE EnergyCritical
+MODULE EnergyShift
+MODULE EnergyReturn
+MODULE DiskInverse
+MODULE DiskObservation
+MODULE ShellCovariance
+MODULE PullMetric
+MODULE EnergyForm
+MODULE EnergyPull
+MODULE EnergyAction
+MODULE EnergyIntegral
+MODULE EnergyPositive
+MODULE EnergyDeform
+MODULE IncidentPower
+MODULE IncidentCut
+MODULE IncidentJet
+MODULE IncidentFamily
+MODULE IncidentCritical
+MODULE Regression
+MODULE WallBranch
+MODULE WallImmersion
+MODULE WallLimit
+MODULE Revolution
+MODULE Assemble
+MODULE LocalPair
+MODULE TurnColumn
+MODULE PhysicalPair
+MODULE Complement
+MODULE AnalyticBoundary
+MODULE DiskProfile
+MODULE TurnLimit
+MODULE TurnEnergy
+MODULE TraceReader
+MODULE TraceLow
+MODULE TracePhysical
+MODULE TraceMatch
+MODULE TraceSlice
+MODULE TracePath
+MODULE TracePull
+MODULE RellichMode
+MODULE RellichCircle
+MODULE EnergyMask
+MODULE MaskRegion
+MODULE MaskSource
+MODULE MaskMeasure
+MODULE EnergyCurrent
+MODULE DiskScale
+MODULE DiskFree
+MODULE ReturnRings
+MODULE MaskTest
+MODULE PlanarReturn
+MODULE RingLayout
+MODULE RingField
+MODULE RingCurrent
+MODULE RingFlux
+MODULE RadialMask
+MODULE AnnularParseval
+MODULE CircleBalance
+MODULE WeakRegular
+MODULE Mollify
+MODULE AxisSlice
+MODULE ShellSource
+MODULE AxisMask
+MODULE PhysicalSource
+MODULE MeridianProblem
+MODULE WeakLocal
+MODULE WeakProblem
+MODULE ReturnCopy
+MODULE PhysicalScatter
+MODULE UndoWeight
+MODULE ChartRealization
+MODULE TestTransport
+MODULE ChartEnergy
+MODULE EnergyApprox
+MODULE CompactGraph
+MODULE PullAxes
+MODULE PullParts
+MODULE PullGradient
+MODULE PullClosure
+MODULE PullMass
+MODULE PullTransport
+MODULE LiftWave
+MODULE LiftGraph
+MODULE PullSquare
+MODULE InteriorGain
+MODULE InteriorCut
+MODULE InteriorOrder
+MODULE InteriorMoments
+MODULE InteriorSmooth
+MODULE InteriorPatch
+MODULE InteriorWeak
+MODULE InteriorFactor
+MODULE InteriorEquation
+MODULE InteriorReturn
+MODULE InteriorAnnulus
+MODULE InteriorPhysical
+MODULE InteriorSolution
+MODULE ChartCoordinates
+MODULE TraceGradient
+MODULE TraceSolution
+MODULE TraceZero
+MODULE TraceRim
+MODULE ChartCollars
+MODULE RimEquation
+MODULE RimIncident
+MODULE OpenTrace
+MODULE ModeMaximum
+MODULE TraceMultiplier
+MODULE OpenCylinder
+MODULE WallExtension
+MODULE RimSurface
+MODULE RimDescent
+MODULE RimState
+MODULE RimPhysical
+MODULE RimEnergy
+MODULE RimRealization
+MODULE FlatTransport
+MODULE FlatState
+MODULE Motion
+MODULE MotionWindow
+MODULE MotionMatrix
+MODULE Stage
+MODULE MoveMeasure
+MODULE MoveSquare
+MODULE MoveEnergy
+MODULE MoveForm
+MODULE MoveRead
+MODULE MoveSolve
+MODULE MoveChange
+MODULE MoveSource
+MODULE MoveCoupling
+MODULE CurveRead
+MODULE CurveChart
+MODULE MoveJoint
+MODULE CurveField
+MODULE LogMeasure
+MODULE LogArea
+MODULE LogDensity
+MODULE LogCollar
+MODULE CurveActual
+MODULE CurveSmooth
+CHECKED modules=275 theorem_declarations=3789
+Rotating.eventual_collision {n s K : ℕ} {k c L : ℝ} {d : Rotating.Point n} (hL : 0 < L) (hs : 1 ≤ s) (hc : c ≠ 0)
+  (x : FPW.ModeBanach.Space) (p : Rotating.Inputs L) (ha : FPW.StripPacked.Admissible ⋯ hs K p.1)
+  (hz : Rotating.observe hL hs K c p = 0) (B : FPW.ModeBanach.Space →L[ℝ] Rotating.Inputs L)
+  (A : FPW.ModeBanach.Space ≃L[ℝ] FPW.ModeBanach.Space) (regular : fderiv ℝ (Rotating.observe hL hs K c) p ∘SL B = ↑A)
+  (q : ℕ → FPW.ModeBanach.Space → Rotating.Inputs L)
+  (D : ℕ × FPW.ModeBanach.Space → FPW.ModeBanach.Space →L[ℝ] Rotating.Inputs L)
+  (hq : Filter.Tendsto (fun z => q z.1 z.2) (Filter.atTop ×ˢ nhds x) (nhds p))
+  (hd : Filter.Tendsto D (Filter.atTop ×ˢ nhds x) (nhds B))
+  (phys :
+    ∀ᶠ (z : ℕ × FPW.ModeBanach.Space) in Filter.atTop ×ˢ nhds x,
+      HasFDerivAt (q z.1) (D z) z.2 ∧ ∃ t, q z.1 z.2 = (t.column.coeff, t.column.low, t.column.outer)) :
+  Rotating.collision k d
+'Rotating.eventual_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.curvature_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.rotationHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotating.separated_rate {a : ℕ → ℝ} {g : ℕ → ℝ → ℂ} (hr : Rotating.RadialData a g) {lo hi : ℝ} (hl : 0 < lo) {B : ℝ}
+  (hB : 0 < B) (decay : ∀ (r : ℝ), lo ≤ r → √r * ‖g 2 r‖ ≤ B) {A : ℂ} (h3 : g 3 = Rotating.spherical A) (ha : a 3 = 2)
+  (line : ∀ D ∈ Set.Icc lo hi, Filter.Tendsto (Rotating.lineCut A D) Filter.atTop (nhds (g 2 D / 2))) (n : ℕ)
+  (hn : 3 ≤ n) : Rotating.Rate a (Rotating.sampled g) (g 2) lo hi n fun x => 1
+'Rotating.separated_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.four_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.sphere_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotating.small_return.{u_1, u_2, u_3, u_4} {X : Type u_1} {V : Type u_2} {Z : Type u_3} {Y : Type u_4}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+  (C : X → V →L[ℝ] Z) (hc : AnalyticAt ℝ C 0) {F : X × V → Y} {v₀ : V} {A : X ≃L[ℝ] Y} (ha : AnalyticAt ℝ F (0, v₀))
+  (hz : F (0, v₀) = 0) (href : HasFDerivAt (fun x => F (x, v₀)) (↑A) 0) :
+  ∀ᶠ (p : V × (Z →L[ℝ] V)) in nhds (v₀, 0),
+    ∃ x,
+      Rotating.incident C p x = p.1 + p.2 ((C x) (Rotating.incident C p x)) ∧
+        F (x, Rotating.incident C p x) = 0 ∧ ∃ B, HasFDerivAt (fun g => F (g, Rotating.incident C p g)) (↑B) x
+'Rotating.small_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.finite_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.green_unit_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.green_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.physical_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.outgoing_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.coupled_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.mixed_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.shape_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.from_compact_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.analytic_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.coupled_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.true_free_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.physical_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.weak_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.EndTrace.tower_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.EndTrace.projected_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Line.green_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.operator_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Weak.with_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Weak.shell_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Shell.Annuli.critical_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.array_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.axis_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.two_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.meridian_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.unit_axis_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.axis_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.physical_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Weak.avoid_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Weak.correction_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Weak.zero_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Circle.terminal_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Circle.middle_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Circle.trial_from_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.rellich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.value_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.energy_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.measured_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.disk_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.disk_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.disk_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.incident_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Orbits.immersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Orbits.finite_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Solid.body_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Solid.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Solid.collision_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Solid.exterior_disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Solid.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Solid.disk_of_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Solid.profiles_of_disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.turn_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.ordered_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.match_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.field_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.cylinder_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.Coordinates.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.RellichMode.flux_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.RellichMode.exterior_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.chart_of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.physical_scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.from_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.ReturnRings.planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Regular.converge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.test_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.lift_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Interior.meridian_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Interior.transport_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Interior.smooth_from_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.interior_from_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.chart_of_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.gradient_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.Coordinates.physical_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.Coordinates.initial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.Coordinates.sound_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.chart_of_collars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.Coordinates.curve_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Circle.ode_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Circle.OpenCylinder.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.Coordinates.continuous_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Interior.Tested.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.Surface.openCylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Circle.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.State.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.State.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.physical_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.State.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.state_from_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.realizes_of_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.flat_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.flat_from_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Motion.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Motion.clamp_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Motion.observe_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Motion.Frame.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Motion.Frame.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Motion.Frame.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Stage.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Stage.ann_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Stage.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.ProperMove.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.ProperMove.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.ProperMove.pull_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.ProperMove.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.ProperMove.transport_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.ProperMove.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.ProperMove.pull_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.Same.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.Same.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.down_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Weak.joint_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.Change.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.Change.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.Same.auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.Same.first_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.Change.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Coordinates.Change.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Weak.chart_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.Coordinates.terminal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.Coordinates.low_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.from_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.Coordinates.end_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.Coordinates.low_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.State.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.State.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.LogMap.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.LogMap.coords_preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.LogMap.spir_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.LogMap.coord_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.LogMap.det_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.LogMap.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.LogMap.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.TraceReader.LogMap.collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.State.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.State.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.State.smooth_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.Energy.Meridian.translated_end' depends on axioms: [propext, Classical.choice, Quot.sound]

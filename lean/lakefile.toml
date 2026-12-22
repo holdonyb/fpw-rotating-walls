@@ -1,0 +1,36 @@
+name = "rotating"
+version = "1.0.0"
+defaultTargets = ["Checked", "Joint", "Independent"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.31.0"
+
+[[lean_lib]]
+name = "Rotating"
+
+
+[[lean_lib]]
+name = "FPW"
+
+[[lean_lib]]
+name = "Exterior"
+
+[[lean_lib]]
+name = "Checked"
+roots = ["LineTest","RotationTest","WidthTest","PDETest","LocalIntegral","Packet","AreaTest","RingMass","RingLimit","FluxTest","GreenLocal","WeakGreen","InverseTest","SpliceTest","EndProduct","EndAlgebra","EndRaise","EndTower","EndLimit","Checked","LineID","LineLimits","LineODE","LineRadiation","LineProof","RingOperator","ShellTransfer", "ShellPair", "ShellGeometry", "ShellSolve", "WeakInverse", "WeakCut", "WeakSolve", "PhysicalLimit", "FeedbackLip", "FeedbackSelect", "FeedbackArray", "CutProduct", "CutLocal", "CutField", "NormLap", "AxisLap", "AxisSource", "Research", "AxisSymmetry", "AxisRead", "ScaleLap", "ScaleFar", "ScaleGeometry", "ScaleWave", "AxisField", "VolumeSplit", "HalfPolar", "AngleExact", "FiberKernel", "VolumeReturn", "FiberBounds", "MeridianReturn", "CompactShell", "AvoidRadius", "ZeroExterior", "ZeroCritical", "CircleTrace", "ClassicalColumn", "MiddleField", "PhysicalWall", "EnergyFreq", "EnergyLow", "EnergyTotal", "EnergySpace", "EnergyMass", "EnergyBand", "EnergyCritical", "EnergyShift", "EnergyReturn", "DiskInverse", "DiskObservation", "ShellCovariance", "PullMetric", "EnergyForm", "EnergyPull", "EnergyAction", "EnergyIntegral", "EnergyPositive", "EnergyDeform", "IncidentPower", "IncidentCut", "IncidentJet", "IncidentFamily", "IncidentCritical", "Regression", "WallBranch", "WallImmersion", "WallLimit", "Revolution", "Assemble", "LocalPair", "TurnColumn", "PhysicalPair", "Complement", "AnalyticBoundary", "DiskProfile", "TurnLimit", "TurnEnergy", "TraceReader", "TraceLow", "TracePhysical", "TraceMatch", "TraceSlice", "TracePath", "TracePull", "RellichMode", "RellichCircle", "DiskScale", "EnergyMask", "MaskRegion", "MaskSource", "DiskFree", "MaskMeasure", "ReturnRings", "MaskTest", "PlanarReturn", "RingLayout", "EnergyCurrent", "RingField", "RingCurrent", "RingFlux", "RadialMask", "AnnularParseval", "CircleBalance", "WeakRegular", "Mollify", "AxisSlice", "ShellSource", "AxisMask", "PhysicalSource", "MeridianProblem", "WeakLocal", "WeakProblem", "ReturnCopy", "PhysicalScatter", "UndoWeight", "ChartRealization", "TestTransport", "ChartEnergy", "EnergyApprox", "CompactGraph", "PullAxes", "PullParts", "PullGradient", "PullClosure", "PullMass", "PullTransport", "LiftWave", "LiftGraph", "PullSquare", "InteriorGain", "InteriorCut", "InteriorOrder", "InteriorMoments", "InteriorSmooth", "InteriorPatch", "InteriorWeak", "InteriorFactor", "InteriorEquation", "InteriorReturn", "InteriorAnnulus", "InteriorPhysical", "InteriorSolution", "ChartCoordinates", "TraceGradient", "TraceSolution", "TraceZero", "TraceRim", "ChartCollars", "OpenTrace", "ModeMaximum", "TraceMultiplier", "OpenCylinder", "WallExtension", "RimEquation", "RimIncident", "RimSurface", "RimDescent", "RimState", "RimPhysical", "RimEnergy", "RimRealization", "FlatTransport", "FlatState", "Motion", "MotionWindow", "MotionMatrix", "Stage", "MoveMeasure", "MoveSquare", "MoveEnergy", "MoveForm", "MoveRead", "MoveSolve", "MoveChange", "MoveSource", "MoveCoupling", "MoveJoint", "CurveRead", "CurveChart", "CurveField", "LogMeasure", "LogArea", "LogDensity", "LogCollar", "CurveActual", "CurveSmooth"]
+
+[[lean_lib]]
+name = "Joint"
+srcDir = "../bridge"
+roots = ["PlanarArray","PlanarLift","PlanarSlope","PlanarMatch","PlanarField","PlanarUnique","PlaneTransfer","OuterZero","WeakContinue","WeakUnique","SolvedFamily","FlatUnique","FlatCompare","FlatPaste","FlatOuter","FlatIdentify","SmallDevice","ShapeJet","ShapeLog","ShapeReflection","ShapeBand","ShapeCut","ShapeBody","ShapeAct","ShapeHome","ShapeCoeff","ShapeSite","SitePhysical","SiteFlat","SiteSolve","SiteChange","SiteForm","SiteCompare","SiteFields","SiteCopy","WarpSurface","WarpPoints","WarpLayout","WarpClear","WarpInstall","WarpTube","WarpCover","WarpAgree","WarpBodies","WarpProfile","WarpProfiles","WarpRealizes","WarpIdentify","SpectralRead","SpectralMean","SpectralHeight","SpectralShape","SpectralPotential","SpectralEnd","SpectralCut","ArenaInputs","ArenaLive","ArenaTrace","ArenaChart","ArenaSpin","ArenaPhysical","ArenaFlat","ArenaMatch","AllDimensions"]
+
+[[lean_lib]]
+name = "Independent"
+srcDir = "check"
+roots = ["Neutral", "Match", "Review"]

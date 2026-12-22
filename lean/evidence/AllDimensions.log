@@ -1,0 +1,2 @@
+'Rotating.all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.refute_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

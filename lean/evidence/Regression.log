@@ -1,0 +1,8 @@
+'Rotating.OrbitCheck.orbit_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.OrbitCheck.rotate_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.OrbitCheck.wall_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.OrbitCheck.radial_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.OrbitCheck.slope_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.OrbitCheck.slope_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.OrbitCheck.slope_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.OrbitCheck.slope_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]

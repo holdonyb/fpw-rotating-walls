@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont{Microsoft YaHei}}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}}
+\usepackage{amsmath,amssymb,graphicx,xcolor,fancyhdr,hyperref}
+\providecommand{\mathscr}{\mathcal}
+\usepackage[margin=22mm,headheight=18pt]{geometry}
+\definecolor{deep}{HTML}{142E46}
+\definecolor{sea}{HTML}{00685E}
+\definecolor{redwood}{HTML}{AB4B15}
+\hypersetup{pdfauthor={},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily DOUBLE WALLS  /  $n\ge3$}
+\fancyhead[R]{\color{deep}\small\sffamily LEAN.ZH}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=false}
+\newsavebox{\fboxmath}
+\newcommand{\eqfit}[2]{\sbox{\fboxmath}{\(\displaystyle #1\)}
+\[\ifdim\wd\fboxmath>0.9\linewidth
+\resizebox{.9\linewidth}{!}{\usebox{\fboxmath}}\else\usebox{\fboxmath}\fi #2\]}
+\begin{document}
+
+\hypersetup{pdftitle={怎样核对高维 Lean 证明}}
+\par\bigskip\leavevmode\pdfbookmark[0]{怎样核对高维 Lean 证明}{part1}{\sffamily\bfseries\color{deep}\LARGE 怎样核对高维 Lean 证明\par}\nopagebreak
+\par\bigskip\leavevmode\pdfbookmark[1]{1　先把待证命题单独读一遍}{part2}{\sffamily\bfseries\color{sea}\Large 1　先把待证命题单独读一遍\par}\nopagebreak
+从独立陈述开始。它只导入 Mathlib。空间是实欧氏空间，方向直接取自单位球面。给定 \(n\ge3\)、\(k>0\) 和一个单位方向后，才选择两个非空开集。要求 \(D\subsetneq E\) 和 \(\overline D\subsetneq\overline E\) 同时成立。这排除了只给边界改名的情形。\par
+读 \texttt{obstacle} 时，先看整体，再看分量。整体有紧闭包，外部道路连通。每个边界点附近有实解析定义函数，微分非零，负侧为内部，零集是边界。分量的闭包两两不交，每个分量同胚于 \(B^2\times S^{n-2}\)。三维是实心环面。这里允许有多个分量。\par
+读 \texttt{soundSoft} 时，把未知量 \(s\) 当作散射场，\(u=e^{ikd\cdot x}+s\) 是总场。方程用 Mathlib 的拉普拉斯算子写在外域。总场在边界为零。辐射条件对整个单位球面一致，径向导数写成 \(Ds(re)[e]\)。远场是球面上的连续复值函数。两个解共用同一对 \(s,F\)。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{2　原始陈述怎样推出它}{part3}{\sffamily\bfseries\color{sea}\Large 2　原始陈述怎样推出它\par}\nopagebreak
+主定理 \texttt{Rotating.all\_dimensions} 证明了原始命题 \texttt{answer}。给定任何允许的入射波，都能构造反例。换成第一节的表述需要下面几步。\par
+Match 利用有限个闭包分离的分量，把局部定义函数推广到并集的边界。外域是开集，所以可以从连通得到道路连通。它还把坐标二阶导数之和认作拉普拉斯算子，在充分大的球上应用链式法则，并由远场余项的一致 \(C/r\) 界得到连续函数的一致极限。最后的 \texttt{rejected} 对每一组给定参数否定障碍唯一性。\par
+具体检查取三维、\(k=1\) 和第一坐标方向。另有检查验证单位振幅、排除空障碍，并证明同一散射场的连续远场唯一。两个障碍能产生同一散射场，这和远场本身的唯一性相容。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{3　为什么最后几行能固定整套装置}{part4}{\sffamily\bfseries\color{sea}\Large 3　为什么最后几行能固定整套装置\par}\nopagebreak
+先由 SpectralCut 选出统一的高频截断。随后 SmallDevice 在足够小的形状邻域内选定有限阵列、最终平面形状和非零归一化常数。这个选择发生在代入空间维数之前。每个维数可以有自己的充分大旋转半径。\par
+PlanarArray 和 PlanarMatch 保留微盘阵列对主壁的反馈。求导时必须让阵列给出的有效入射随形状一起改变。最终求逆的是这个完整映射在实际平面零点处的导数。PlanarSlope 给出消除最后一个标量所需的非零斜率。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{4　从弱解到真实出射场}{part5}{\sffamily\bfseries\color{sea}\Large 4　从弱解到真实出射场\par}\nopagebreak
+能量解说明记录实际形式化路线。三个分离区域用于内侧回传、外部体源和辅助圆盘的修正。平面参数处用完整圆盘消去回传。SiteSolve 求解固定穿孔圆盘上的方程，得到随形状和外部参数解析变化的弱解。平面唯一性用到了零通量、圆周上的模态衰减与唯一延拓。\par
+弱解只在几乎处处的意义下给出函数。先由内部正则性恢复开集中的经典代表，再由领圈中的模态估计恢复直到壁面的连续性。RimRealization 和 PhysicalScatter 把实际截断源与高维卷积对接。轴邻域和远处都使用高维体势。这一步同时处理轴上正则性和真实出射性。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{5　临界带宽和形状导数}{part6}{\sffamily\bfseries\color{sea}\Large 5　临界带宽和形状导数\par}\nopagebreak
+圆柱长度为 \(2L\)。中间圆上的模态 \(m\) 需要完整因子 \(e^{L|m|}\)。只得到 \(e^{(L-\epsilon)|m|}\) 会使高频逆算子失去所需的界。SpectralHeight 分别控制正负模态。SpectralPotential 把 \((1+y/R)^{-2}\) 作为乘法算子的两次求逆。势系数用五阶空间，末端读数恢复到六阶。\par
+CurveSmooth 与 ArenaTrace 利用小平移恢复实际场的末端导数。ArenaInputs 中的 \texttt{input\_limit} 在一个固定形状球上给出\par
+\eqfit{\sup_{g\in B(g_*,\delta)}
+ \max\{\|F_R(g)-F_\infty(g)\|,\ \|DF_R(g)-DF_\infty(g)\|\}
+ \le C R^{-1/2}.}{}
+这里 \texttt{jet} 将值与对形状的 Fréchet 导数配成一对。微盘数和归一化常数都已固定。分离核只用函数值的一致估计，形状导数从固定域上参数的联合解析性取得。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{6　谁保证两条壁同时为零}{part7}{\sffamily\bfseries\color{sea}\Large 6　谁保证两条壁同时为零\par}\nopagebreak
+ArenaFlat 在形状邻域内识别平面极限。ArenaPhysical 给出有限半径的相同读数与角移等式。ArenaMatch 由此构造 \texttt{Matched} 所需的全部数据。\par
+WallLimit 先求投影方程，再由实势通量和非零斜率推出完整零迹。这时旋转后的候选仍有完整零迹。实际角移等式和解析隐函数的局部唯一性给出内壁的解析轨道。候选形状在求解前只需有限阶控制。最后 PhysicalPair 在某个有限半径得到一对实际障碍，ScaleWave 旋转、缩放到给定参数。\par
+加强命题在维数和入射波之前先选 \(m>0\)，用同一个 \(P_i\) 表示两组里的第 \(i\) 个被动分量。Shared在子午面用一个单独的指标表示中心，保留其余指标，验证闭包分离，并把这份分解带到旋转后的区域。Labelled沿同一条物理解分支得到有限半径的零壁，最后对全部分量作同一个坐标变换。\(m\) 固定，具体几何位置可以随参数改变。\par
+\par\bigskip\leavevmode\pdfbookmark[1]{7　复核时要保留哪些区别}{part8}{\sffamily\bfseries\color{sea}\Large 7　复核时要保留哪些区别\par}\nopagebreak
+验收文件直接要求主定理与原命题类型一致。独立陈述的证明检查另一种数学表述。联合审计逐个检查所列模块的声明和公理依赖。内核重放重新检查证明项。具体命令及证据见核验记录。这些步骤使用同一套 Lean 工具链。外部同行复核需另行进行。\par\end{document}

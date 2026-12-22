@@ -1,0 +1,5 @@
+SUPPLEMENT modules=3 theorem_declarations=14
+'Rotating.all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotating.refute_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScatteringTest.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScatteringTest.rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
